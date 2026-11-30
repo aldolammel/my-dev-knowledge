@@ -3,7 +3,7 @@
 
 ---
 ## Before:
-- What is a formatter: [/dev-concepts/tool-formatter](/dev-concepts/tool-formatter.md)
+- What is a formatter: [/concepts-dev/tool-formatter](/concepts-dev/tool-formatter.md)
 
 ---
 ## Options:

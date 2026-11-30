@@ -3,7 +3,7 @@
 
 ---
 
-Django is a free and open-source, Python-based web framework that runs on a [web server](/dev-concepts/web-server.md). It follows the *model–template–views* (MTV) architectural pattern. It is maintained by the Django Software Foundation. Django's primary goal is to ease the creation of complex, database-driven websites. The framework emphasizes reusability and "pluggability" of components, less code, low coupling, rapid development, and the [DRY principle](/dev-concepts/principles-dry.md).
+Django is a free and open-source, Python-based web framework that runs on a [web server](/concepts-dev/web-server.md). It follows the *model–template–views* (MTV) architectural pattern. It is maintained by the Django Software Foundation. Django's primary goal is to ease the creation of complex, database-driven websites. The framework emphasizes reusability and "pluggability" of components, less code, low coupling, rapid development, and the [DRY principle](/concepts-dev/principles-dry.md).
 
 Python is used throughout, even for settings, files, and data models. Django also provides an optional administrative create, read, update and delete interface that is generated dynamically through introspection and configured via admin models.
 

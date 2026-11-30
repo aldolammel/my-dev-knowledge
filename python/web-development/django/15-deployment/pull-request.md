@@ -1,3 +1,3 @@
 ## Before:
-- What is it: [/dev-concepts/pull-request](/dev-concepts/pull-request.md)
+- What is it: [/concepts-dev/pull-request](/concepts-dev/pull-request.md)
 

@@ -3,7 +3,7 @@
 
 ---
 ## Before:
-- What is a VPS server and its use strategies: [/dev-concepts/server-vps](/dev-concepts/server-vps.md)
+- What is a VPS server and its use strategies: [/concepts-dev/server-vps](/concepts-dev/server-vps.md)
 
 ---
 ## 1) For this server, what will be your strategy?

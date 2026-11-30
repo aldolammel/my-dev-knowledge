@@ -1,7 +1,7 @@
 FORMATTER FOR VUE: OPTIONS
 
     >> What is it:
-        /dev-concepts/tool-formatter.md
+        /concepts-dev/tool-formatter.md
 
     >> Options:
 

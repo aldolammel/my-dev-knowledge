@@ -3,7 +3,7 @@
 
 ---
 
-Unhead-Vue is a Vue 3 integration library for Unhead, which is a [framework-agnostic](/dev-concepts/agnostic.md) library for managing the `<head>` of your HTML document. So Unhead-Vue allows you to dynamically and programmatically manage your document's `<head>` section (metadata, SEO tags) in Vue 3 apps.
+Unhead-Vue is a Vue 3 integration library for Unhead, which is a [framework-agnostic](/concepts-dev/agnostic.md) library for managing the `<head>` of your HTML document. So Unhead-Vue allows you to dynamically and programmatically manage your document's `<head>` section (metadata, SEO tags) in Vue 3 apps.
 
 **Key Features:**
 - Update document title dynamically;

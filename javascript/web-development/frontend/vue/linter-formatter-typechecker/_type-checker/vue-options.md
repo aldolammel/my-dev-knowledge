@@ -1,7 +1,7 @@
 TYPE-CHECKER FOR VUE: OPTIONS
 
     >> What is it:
-        /dev-concepts/tool-typechecker.md
+        /concepts-dev/tool-typechecker.md
 
     >> Options:
 

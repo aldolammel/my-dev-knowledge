@@ -3,9 +3,9 @@
 
 ---
 
-In Django, a model mixin is an [abstract](/dev-concepts/class-type-abstract.md) class that provides reusable fields and methods to other models via multiple inheritance, promoting the [DRY principles](/dev-concepts/principles-dry.md). Mixins are typically used to inject common functionalities without forcing a strict "is-a" relationship (unlike typical inheritance). So it's absolutely professional to use mixin classes everywhere you using Django.
+In Django, a model mixin is an [abstract](/concepts-dev/class-type-abstract.md) class that provides reusable fields and methods to other models via multiple inheritance, promoting the [DRY principles](/concepts-dev/principles-dry.md). Mixins are typically used to inject common functionalities without forcing a strict "is-a" relationship (unlike typical inheritance). So it's absolutely professional to use mixin classes everywhere you using Django.
 
-**Mixin concept:** [/dev-concepts/class-type-mixin](/dev-concepts/class-type-mixin.md)
+**Mixin concept:** [/concepts-dev/class-type-mixin](/concepts-dev/class-type-mixin.md)
 
 ==Important 1==
 Once pretty often mixin is an abstract class, abstract models SHOULDN'T have a primary key!

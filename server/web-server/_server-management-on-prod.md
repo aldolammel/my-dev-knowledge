@@ -3,7 +3,7 @@
 
 ---
 ## Before:
-- What is prod: [/dev-concepts/environment-production-prod](/dev-concepts/environment-production-prod.md)
+- What is prod: [/concepts-dev/environment-production-prod](/concepts-dev/environment-production-prod.md)
 
 ---
 ## 1) Open the server terminal on a local terminal

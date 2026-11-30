@@ -41,7 +41,7 @@ python manage.py collectstatic
 # or with UV:
 uv run manage.py collectstatic
 ```
-The `collectstatic` is only needed for production, where static files must be gathered into a single directory for the [web-server](/dev-concepts/web-server.md) (nginx, etc.) to serve.
+The `collectstatic` is only needed for production, where static files must be gathered into a single directory for the [web-server](/concepts-dev/web-server.md) (nginx, etc.) to serve.
 
 
 ---

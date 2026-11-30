@@ -5,7 +5,7 @@
 
 **Before:**
 
-1. What is Production: [/dev-concepts/environment-production-prod](/dev-concepts/environment-production-prod.md)
+1. What is Production: [/concepts-dev/environment-production-prod](/concepts-dev/environment-production-prod.md)
 
 Deploy script on the VPS should consider it. Put it in the deploy script, CI config, *Dockerfile* or *Makefile*, so it lives with the project:
 ```bash

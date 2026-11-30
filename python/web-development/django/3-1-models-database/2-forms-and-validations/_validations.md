@@ -3,7 +3,7 @@
 
 ---
 
-What is it: [/dev-concepts/database-constraints](/dev-concepts/database-constraints.md)
+What is it: [/concepts-dev/database-constraints](/concepts-dev/database-constraints.md)
     
 Database-level: [/python/web-development/django/6-errors-and-validations/validation-1-for-database](/python/web-development/django/6-errors-and-validations/validation-1-for-database.md)
 

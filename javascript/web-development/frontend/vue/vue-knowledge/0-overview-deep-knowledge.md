@@ -70,7 +70,7 @@ right (using v-bind abbreviation ":" before html-tag's attribute):
 
 ---
 ## Single-File Components (SFC), `.vue`:
-What is it: [/dev-concepts/sfc](/dev-concepts/sfc)
+What is it: [/concepts-dev/sfc](/concepts-dev/sfc.md)
 
 E.g.:
 ```vue
@@ -94,7 +94,7 @@ Convention layers orders in a `.vue` file based on the used code approach: [/jav
 
 ---
 ## Vue folder structure:
-[/javascript/web-development/frontend/vue/vue-knowledge/1-vue-structure](/javascript/web-development/frontend/vue/vue-knowledge/1-vue-structure.md)
+[/javascript/web-development/frontend/vue/3-frontend-initial-development/1-vue-structure](/javascript/web-development/frontend/vue/3-frontend-initial-development/1-vue-structure.md)
 
 ---
 ## VUE DIRECTIVES:

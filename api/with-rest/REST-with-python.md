@@ -1,7 +1,7 @@
 API WITH REST:
 
     What is it:
-        /dev-concepts/principles-rest.md
+        /concepts-dev/principles-rest.md
 
     REST in Python:
         /python/30-API/with-rest/

@@ -2,7 +2,7 @@
 ---
 
 Before:
-- What is CMS: [/dev-concepts/cms.md](/dev-concepts/cms.md)
+- What is CMS: [/concepts-dev/cms.md](/concepts-dev/cms.md)
 
 ---
 

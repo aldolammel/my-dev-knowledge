@@ -2,7 +2,7 @@ LINTER FOR JAVASCRIPT: OPTIONS
 
 ---
 ## Before:
-- What is linter: /dev-concepts/tool-formatter.md
+- What is linter: /concepts-dev/tool-formatter.md
 
 ---
 ## Options:

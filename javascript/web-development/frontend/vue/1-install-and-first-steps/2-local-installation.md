@@ -157,7 +157,7 @@ Please, only consider in this stage of the roadmap to install what I am saying. 
 
 ---
 ## 6) Bring the front-end structure's `/src/` folder and its files:
-- [x] Unlike previously Vue roadmaps, now is the time to take manually all `/frontend/src/` folders and critical files! Don't start the front-end development now. Just take what you need from: [/javascript/web-development/frontend/vue/vue-knowledge/1-vue-structure](/javascript/web-development/frontend/vue/vue-knowledge/1-vue-structure.md)
+- [x] Unlike previously Vue roadmaps, now is the time to take manually all `/frontend/src/` folders and critical files! Don't start the front-end development now. Just take what you need from: [/javascript/web-development/frontend/vue/3-frontend-initial-development/1-vue-structure](/javascript/web-development/frontend/vue/3-frontend-initial-development/1-vue-structure.md)
 
 ---
 ## 7) Install all front-end's dependencies:

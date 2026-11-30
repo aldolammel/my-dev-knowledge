@@ -1,18 +1,23 @@
 #### JavaScript > Vue > Pinia
-# Pinia: how to create data
+# Pinia integration: how to store/consulting data
 
 ---
 ## Before:
-- Overview of the Pinia workflow:
+1. Are you just in the beginning of the front-end's development?
+	- If so, and you need just to test authenticated navigation, use this instead: [/javascript/web-development/frontend/vue/component-libraries/pinia/fake-authentication](/javascript/web-development/frontend/vue/component-libraries/pinia/fake-authentication.md)
+	- Otherwise, Pinia integration is recommended only when the back-end is advanced in its development, and you need to integration back-end and front-end.
+2. Assuming you already installed Pinia: [/javascript/web-development/frontend/vue/component-libraries/pinia/\_install](/javascript/web-development/frontend/vue/component-libraries/pinia/_install.md)
+3. Remember: overview of the Pinia state workflow:
 ![](/javascript/web-development/frontend/vue/component-libraries/pinia/pinia-workflow.png)
 
 ---
-## 1) Applying Pinia in the app:
-If you are using JavaScript, `/src/main.js`. If TypeScript, `/src/main.ts`:
+## 1) Integrating Pinia in the app:
+- [ ] 1.1) In `/src/main.ts` (or `.js`):
 ```js
 // Importing:
 // ...
 import { createPinia } from "pinia";
+import { useAuthStore } from "@/stores/auth";
 
 // Declarations:
 // ...
@@ -22,15 +27,31 @@ const pinia = createPinia();
 // ...
 app.use(pinia);
 
+// Restoring session before router's first navigation (so guards know the user):
+await useAuthStore(pinia).init();
+
 // ...
 ```
 
----
-## 2) Creating the `/stores/` folder:
-In case you didn't yet, do it, creating the `/frontend/src/stores/` folder.
+- [ ] 1.2) (If applicable) Make sure you already configured Axios based on the project's authentication strategy: [/javascript/web-development/frontend/vue/component-libraries/axios/authentication-strategy](/javascript/web-development/frontend/vue/component-libraries/axios/authentication-strategy.md)
 
 ---
-## 3) Creating the data work-flow:
+## 2) Make sure you got the `/stores/`:
+- [ ] Create the `/frontend/src/stores/` folder is you haven't yet!
+
+---
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+## 3) Creating the data-flow:
 ### Step 1/4 - State
 Declare the state property and its initial value in `/store/index.ts`:
 E.g., coding with [Composition API](/javascript/web-development/frontend/vue/3-frontend-initial-development/component-approaches.md) approach:

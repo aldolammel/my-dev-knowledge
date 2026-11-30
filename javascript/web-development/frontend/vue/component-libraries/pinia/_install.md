@@ -7,6 +7,8 @@
 
 Pinia is a state management library designed specifically for Vue 3. It offers a lightweight and intuitive approach to app state management. It allows devs to create and organize stores by encapsulating state and app logic in a centralized module. Additionally, it enables us to share the state between elements and pages (components and views), creating a user-friendly experience using the new responsive concept in Vue3. Not all apps need access to a global state, but if yours need one, Pinia will make it easier.
 
+Pinia is completely HTTP-client [agnostic](/concepts-dev/agnostic.md).
+
 https://pinia.vuejs.org/
 
 **What is a store?**
@@ -18,8 +20,8 @@ A store is an entity holding state and business logic that isn't bound to your C
 - No mutations once state can be modified directly;
 - It's much easier to import stores into any component or composable;
 - Better (default) TypeScript support;
-- Native support for Vue DevTools;
-- Extremely lightweight: around 1.5kb.
+- Native support for *Vue DevTools*;
+- Extremely lightweight: around 1.5 KB.
 
 **When Pinia isn't necessary:**
 - Simple state management:

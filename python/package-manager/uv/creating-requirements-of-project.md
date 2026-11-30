@@ -11,13 +11,13 @@ The `pyproject.toml` file (PEP 621) manages all dependencies of a specific proje
 1. Assuming you already installed UV: [/python/package-manager/uv/\_about-install-and-update](/python/package-manager/uv/_about-install-and-update.md)
 2. What dependencies are (below);
 ### What core-dependencies are
-They are packages required in order to run an app in any environment, no matter if it's [Prod](/dev-concepts/environment-production-prod.md), [UAT](/dev-concepts/environment-staging-uat.md), [Dev](/dev-concepts/environment-development-dev.md) or [QA](/dev-concepts/environment-testing-qa.md) one.
+They are packages required in order to run an app in any environment, no matter if it's [Prod](/concepts-dev/environment-production-prod.md), [UAT](/concepts-dev/environment-staging-uat.md), [Dev](/concepts-dev/environment-development-dev.md) or [QA](/concepts-dev/environment-testing-qa.md) one.
 ### What NON-core-dependencies are
 They are packages NOT required to run the app in a few circumstances:
 
-- **Group _dev_:** Contains everything needed for [development](/dev-concepts/environment-development-dev.md) and [QA](/dev-concepts/environment-testing-qa.md) environments: testing frameworks, linters, formatters, debuggers, doc builders, etc.
+- **Group _dev_:** Contains everything needed for [development](/concepts-dev/environment-development-dev.md) and [QA](/concepts-dev/environment-testing-qa.md) environments: testing frameworks, linters, formatters, debuggers, doc builders, etc.
 - **Group _test_:** Often a subset of dev focused purely on testing.
-- **Group _prod_:** Contains everything needed to run the app on [production](/dev-concepts/environment-production-prod.md) and [UAT](/dev-concepts/environment-staging-uat.md) environments: app servers (e.g. gunicorn), error tracking (e.g. sentry-sdk), and prod-only integrations.
+- **Group _prod_:** Contains everything needed to run the app on [production](/concepts-dev/environment-production-prod.md) and [UAT](/concepts-dev/environment-staging-uat.md) environments: app servers (e.g. gunicorn), error tracking (e.g. sentry-sdk), and prod-only integrations.
 - **Group _docs_:** Tools for building documentation.
 
 ---

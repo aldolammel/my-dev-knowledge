@@ -3,7 +3,7 @@
 
 ---
 
-Nuxt.js is a full-stack framework based on Node.js that's a back-end ([SSR](/dev-concepts/web-dev-app-architecture.md)) with front-end capacities that uses [Vue](/javascript/web-development/frontend/vue/vue-knowledge/_about.md) framework.
+Nuxt.js is a full-stack framework based on Node.js that's a back-end ([SSR](/concepts-dev/web-dev-app-architecture.md)) with front-end capacities that uses [Vue](/javascript/web-development/frontend/vue/vue-knowledge/_about.md) framework.
 
 ---
 ## Install:

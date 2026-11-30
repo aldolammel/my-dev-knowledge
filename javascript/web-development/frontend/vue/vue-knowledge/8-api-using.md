@@ -1,7 +1,7 @@
 HOW TO USE API WITH VUE:
 
     PRE) What is API:
-        /dev-concepts/api.md
+        /concepts-dev/api.md
 
 
     >> Using the JavaScript native solution 'Fetch API':

@@ -3,7 +3,7 @@
 
 ---
 ## Before:
-- Remember: `.env` file ==NEVER== in [prod](/dev-concepts/environment-production-prod.md) environment!
+- Remember: `.env` file ==NEVER== in [prod](/concepts-dev/environment-production-prod.md) environment!
 
 ---
 
@@ -62,9 +62,9 @@ Generating password by Gmail:
 
 ---
 ## You can use it in these environments:
- - [Development](/dev-concepts/environment-development-dev.md)
- - [Testing (QA)](/dev-concepts/environment-testing-qa.md)
- - [Staging (UAT)](/dev-concepts/environment-staging-uat.md)! Yes, you can!
+ - [Development](/concepts-dev/environment-development-dev.md)
+ - [Testing (QA)](/concepts-dev/environment-testing-qa.md)
+ - [Staging (UAT)](/concepts-dev/environment-staging-uat.md)! Yes, you can!
 
 ---
 

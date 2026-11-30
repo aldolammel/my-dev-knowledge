@@ -29,7 +29,7 @@ my_project/         # Django root / back-end root / project root
 └── frontend/       # Vue root / front-end root
 ```
 
-Th biggest difference between app architectures relays how the `/frontend/` folder is structured. Check this out, but ==DON'T== create anything once it'll be created later: [/javascript/web-development/frontend/vue/vue-knowledge/1-vue-structure](/javascript/web-development/frontend/vue/vue-knowledge/1-vue-structure.md)
+Th biggest difference between app architectures relays how the `/frontend/` folder is structured. Check this out, but ==DON'T== create anything once it'll be created later: [/javascript/web-development/frontend/vue/3-frontend-initial-development/1-vue-structure](/javascript/web-development/frontend/vue/3-frontend-initial-development/1-vue-structure.md)
 
 ......................................
 
@@ -40,7 +40,7 @@ my_project/         # Django root / back-end root / project root
 └── frontend/       # Vue root / front-end root
 ```
 
-Th biggest difference between app architectures relays how the `/frontend/` folder is structured. Check this out, but ==DON'T== create anything once it'll be created later: [/javascript/web-development/frontend/vue/vue-knowledge/1-vue-structure](/javascript/web-development/frontend/vue/vue-knowledge/1-vue-structure.md)
+Th biggest difference between app architectures relays how the `/frontend/` folder is structured. Check this out, but ==DON'T== create anything once it'll be created later: [/javascript/web-development/frontend/vue/3-frontend-initial-development/1-vue-structure](/javascript/web-development/frontend/vue/3-frontend-initial-development/1-vue-structure.md)
 
 ---
 ## 2) Return to the previous Vue roadmap:

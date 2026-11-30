@@ -1,1 +1,1 @@
-[/dev-concepts/iot](/dev-concepts/iot.md)
+[/concepts-dev/iot](/concepts-dev/iot.md)

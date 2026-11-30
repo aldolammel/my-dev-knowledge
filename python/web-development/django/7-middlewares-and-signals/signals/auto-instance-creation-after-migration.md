@@ -3,7 +3,7 @@
 
 ---
 
-If you want to automatically populate ([seeding](/dev-concepts/seeding.md)) your database with an initial data, in Django you'll need to use signals. For example, instead of you manually add each data every time you install your app, it already brings a piece of data to use the app as fast as possible.
+If you want to automatically populate ([seeding](/concepts-dev/seeding.md)) your database with an initial data, in Django you'll need to use signals. For example, instead of you manually add each data every time you install your app, it already brings a piece of data to use the app as fast as possible.
 
 ---
 ## Approaches:

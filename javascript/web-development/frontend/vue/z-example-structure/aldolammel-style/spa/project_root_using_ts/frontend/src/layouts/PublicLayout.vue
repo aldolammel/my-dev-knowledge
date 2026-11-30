@@ -11,3 +11,5 @@ import FooterMenu from "@/components/navigation/FooterMenu.vue";
 
   <FooterMenu />
 </template>
+
+<style lang="scss" scoped></style>

@@ -9,7 +9,7 @@ If you're creating a project just to build up an API, be sure you will use *Djan
 ---
 ## Before:
 1. [ ] What is an API: [/api/\_about](/api/_about.md)
-2. [ ] What is a serializer: [/dev-concepts/serialization](/dev-concepts/serialization.md)
+2. [ ] What is a serializer: [/concepts-dev/serialization](/concepts-dev/serialization.md)
 3. [ ] The data-flow when Django's using serializers:
 ![](/python/web-development/django/django-dataflow-simplified-by-aldolammel.png)
 4. [ ] Django: assuming you have your Django project running with its database!

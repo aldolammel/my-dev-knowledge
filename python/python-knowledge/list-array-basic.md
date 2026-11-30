@@ -3,7 +3,7 @@
 
 ---
 
-Concept: [/dev-concepts/container-list-array](/dev-concepts/container-list-array.md)
+Concept: [/concepts-dev/container-list-array](/concepts-dev/container-list-array.md)
 
 ---
 ## Examples dealing with lists:

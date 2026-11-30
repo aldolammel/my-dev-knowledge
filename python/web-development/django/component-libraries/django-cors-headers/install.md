@@ -105,7 +105,7 @@ CSRF_TRUSTED_ORIGINS = [
 	FRONT_URL2,
 ]
 ```
-About [CSRF](/dev-concepts/csrf.md).
+About [CSRF](/concepts-dev/csrf.md).
 
 ---
 

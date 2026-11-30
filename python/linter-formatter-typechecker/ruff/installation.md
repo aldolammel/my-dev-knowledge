@@ -3,7 +3,7 @@
 
 ---
 
-Ruff is a high-performance [linter](/dev-concepts/tool-linter.md) and code [formatter](/dev-concepts/tool-formatter.md) for Python, developed by Astral. It's notable for its exceptional speed, largely attributed to being written in Rust. 
+Ruff is a high-performance [linter](/concepts-dev/tool-linter.md) and code [formatter](/concepts-dev/tool-formatter.md) for Python, developed by Astral. It's notable for its exceptional speed, largely attributed to being written in Rust. 
 
 **If checks:**
 - Python syntax errors.

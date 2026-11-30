@@ -13,7 +13,7 @@ About: https://axios-http.com
 - Better error handling than Fetch
 - Browser and Node.js support
 - Request cancellation
-- Built-in [CSRF](/dev-concepts/csrf.md) protection
+- Built-in [CSRF](/concepts-dev/csrf.md) protection
 
 ---
 ## Key features examples:

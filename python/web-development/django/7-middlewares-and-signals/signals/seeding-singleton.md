@@ -5,7 +5,7 @@
 
 ## Before:
 
-1. What is singleton: [/dev-concepts/singleton](/dev-concepts/singleton.md)
+1. What is singleton: [/concepts-dev/singleton](/concepts-dev/singleton.md)
 2. You already created your model class singleton: [/python/web-development/django/3-1-models-database/singleton.py](/python/web-development/django/3-1-models-database/singleton.py)
 3. You already create your admin model class for this singleton: [/python/web-development/django/4-cms-admin/singleton.py](/python/web-development/django/4-cms-admin/singleton.py)
 

@@ -6,7 +6,7 @@
 PRE.1) Warnings!
 
         VPS CONCEPT & STRATEGIES:
-            /dev-concepts/server-vps.md
+            /concepts-dev/server-vps.md
 
         CRUCIAL:
             Always check if your VPS setup is allowed to run healthily the chosen OS!

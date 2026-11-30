@@ -1,4 +1,4 @@
-==You probably shouldn't be using Vue Router== because your [back-end](/dev-concepts/end-backend.md) solution likely do this for you!
+==You probably shouldn't be using Vue Router== because your [back-end](/concepts-dev/end-backend.md) solution likely do this for you!
 
 ---
 ## Read more about MPA on Vue:

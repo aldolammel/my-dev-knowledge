@@ -1,3 +1,3 @@
-[/dev-concepts/serialization](/dev-concepts/serialization.md)
+[/concepts-dev/serialization](/concepts-dev/serialization.md)
 
 

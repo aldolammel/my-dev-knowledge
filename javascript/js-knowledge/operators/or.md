@@ -3,9 +3,7 @@
 
 ---
 
-Operators are exactly the same in JavaScript and TypeScript.
-
-Important: `??` is  a close cousin for `null`/`undefined` only.
+Operators are exactly the same in JavaScript and TypeScript. A single `|` is the bitwise OR at runtime, and a *union type* operator in TypeScript type annotations like `string | number`.
 
 Example pure `.js`:
 ```js
@@ -22,6 +20,7 @@ const displayName = "" || "Guest"; // "Guest" ("" is falsy)
 const port = 0 || 3000;            // 3000 (0 is falsy—watch out!)
 const count = 0 ?? 10;             // 0 (kept!)
 ```
+`??` is  a close cousin for `null`/`undefined` only.
 
 ```ts
 function formatId(id: string | number | null) {
@@ -32,7 +31,6 @@ function formatId(id: string | number | null) {
   return "NONE";
 }
 ```
-Note: A single `|` is the bitwise OR at runtime, and a **union type** operator in TypeScript type annotations like `string | number`.
 
 ---
 

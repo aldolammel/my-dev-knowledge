@@ -16,8 +16,8 @@
 Soon...
 
 ---
-## Creating a fake authentication solution before implement Pinia:
-[/javascript/web-development/frontend/vue/component-libraries/pinia/fake-authentication](/javascript/web-development/frontend/vue/component-libraries/pinia/fake-authentication)
+## Creating an authentication-simulation before implement Pinia:
+Faster solution for initial front-end development: [/javascript/web-development/frontend/vue/component-libraries/pinia/fake-authentication](/javascript/web-development/frontend/vue/component-libraries/pinia/fake-authentication)
 
 
 

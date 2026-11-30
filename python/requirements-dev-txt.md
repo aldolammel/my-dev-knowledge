@@ -4,12 +4,12 @@
 ---
 
 ==Attention!==
-Case you are in [Prod](/dev-concepts/environment-production-prod.md) (or [Staging one](/dev-concepts/environment-staging-uat.md)), you don't need to install dependencies listed in this file at all. 
+Case you are in [Prod](/concepts-dev/environment-production-prod.md) (or [Staging one](/concepts-dev/environment-staging-uat.md)), you don't need to install dependencies listed in this file at all. 
 Remember: those dependencies that should be installed every project environment are called "core dependencies" and they should be listed in [requirements.txt](/python/requirements-txt.md) file!
 
 ---
 
-It's a variant of [requirements.txt](/python/requirements-txt.md) that is focused only in tools used during [local development](/dev-concepts/environment-development-dev.md) and [testing](/dev-concepts/environment-testing-qa.md).
+It's a variant of [requirements.txt](/python/requirements-txt.md) that is focused only in tools used during [local development](/concepts-dev/environment-development-dev.md) and [testing](/concepts-dev/environment-testing-qa.md).
 
 E.g. of a dev-only dependency in a Python web project:
 - pytest-django

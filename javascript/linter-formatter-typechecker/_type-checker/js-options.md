@@ -3,7 +3,7 @@
 
 ---
 ## Before:
-- What is type-checker: [/dev-concepts/tool-typechecker](/dev-concepts/tool-typechecker.md)
+- What is type-checker: [/concepts-dev/tool-typechecker](/concepts-dev/tool-typechecker.md)
 
 ---
 

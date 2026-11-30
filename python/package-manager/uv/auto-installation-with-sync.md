@@ -4,7 +4,7 @@
 ---
 
 ==Critical / On Prod:==
-Read this in case you wanna do it on [Prod](/dev-concepts/environment-production-prod.md): [/python/package-manager/uv/production-with-uv](/python/package-manager/uv/production-with-uv.md)
+Read this in case you wanna do it on [Prod](/concepts-dev/environment-production-prod.md): [/python/package-manager/uv/production-with-uv](/python/package-manager/uv/production-with-uv.md)
 
 ---
 

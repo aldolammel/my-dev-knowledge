@@ -1,1 +1,1 @@
-[/dev-concepts/erd](/dev-concepts/erd.md)
+[/concepts-dev/erd](/concepts-dev/erd.md)

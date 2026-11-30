@@ -85,11 +85,11 @@ Here below you find NOT the entire content, but a few examples of what you can f
 ## Code quality
 
 - Principles:
-	- DRY: [/dev-concepts/principles-dry](/dev-concepts/principles-dry.md)
+	- DRY: [/concepts-dev/principles-dry](/concepts-dev/principles-dry.md)
 - Tools: 
-	- Formatter: [/dev-concepts/tool-formatter](/dev-concepts/tool-formatter.md)
-	- Linter: [/dev-concepts/tool-linter](/dev-concepts/tool-linter.md)
-	- Type Checker: [/dev-concepts/tool-typechecker](/dev-concepts/tool-typechecker.md)
+	- Formatter: [/concepts-dev/tool-formatter](/concepts-dev/tool-formatter.md)
+	- Linter: [/concepts-dev/tool-linter](/concepts-dev/tool-linter.md)
+	- Type Checker: [/concepts-dev/tool-typechecker](/concepts-dev/tool-typechecker.md)
 
 ## Versioning
 

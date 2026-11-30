@@ -5,7 +5,7 @@
 
 Gunicorn is a Python WSGI HTTP server (Web Server Gateway Interface). It's the bridge between your Python app and the outside world (internet):
 
-So it's a [production-only](/dev-concepts/environment-production-prod.md) server.
+So it's a [production-only](/concepts-dev/environment-production-prod.md) server.
 
 `Internet      ->    Webserver   ->   HTTP server  ->   App server/language`
 It's the same to say:
@@ -23,7 +23,7 @@ It's the same to say:
 ### 1A) By project
         
 - [ ] **Before:**
-1. Assuming you are working in the [prod environment](/dev-concepts/environment-production-prod.md) server.
+1. Assuming you are working in the [prod environment](/concepts-dev/environment-production-prod.md) server.
 2. Assuming you are in the app venv!
         
 - [ ] **Installation:**
@@ -44,7 +44,7 @@ And make sure you have this in your `requirements-prod.txt` or in the prod group
 ### 1B) Globally
         
 - [ ] **Before:**
-1. Assuming you are working in the [prod environment](/dev-concepts/environment-production-prod.md) server.
+1. Assuming you are working in the [prod environment](/concepts-dev/environment-production-prod.md) server.
 2. Assuming you are NOT in a app venv!
 
 - [ ] **Installation:**

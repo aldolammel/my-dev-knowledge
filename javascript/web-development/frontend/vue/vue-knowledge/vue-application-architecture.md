@@ -3,7 +3,7 @@
 
 ---
 ## Before:
-- What is application architecture for web development and its types: [/dev-concepts/web-dev-app-architecture](/dev-concepts/web-dev-app-architecture.md)
+- What is application architecture for web development and its types: [/concepts-dev/web-dev-app-architecture](/concepts-dev/web-dev-app-architecture.md)
 
 ---
 ## Static Site Generation (SSG):

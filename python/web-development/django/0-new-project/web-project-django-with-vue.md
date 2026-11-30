@@ -43,8 +43,9 @@ If you are not responsible for this, just ignore it. If you see the possibility 
 - Update *Django Architecture Design* document.
 - Update  *Sitemap text-based* document.
 ### 2.3) Front-end
-1. [ ] Initiate the Vue basic development: [/javascript/web-development/frontend/vue/3-frontend-initial-development/\_initial-roadmap](/javascript/web-development/frontend/vue/3-frontend-initial-development/_initial-roadmap.md)
-2. [ ] Integrate back-end with front-end: [/python/web-development/django/4-cms-admin/2-frontend-integration/with-vue/\_integration-using-pagex](_integration-using-pagex.md)
+1. [x] Vue initial development: [/javascript/web-development/frontend/vue/3-frontend-initial-development/\_initial-roadmap](/javascript/web-development/frontend/vue/3-frontend-initial-development/_initial-roadmap.md)
+2. [ ] Integrating with back-end: [/javascript/web-development/frontend/vue/4-backend-integration/\_integrating-roadmap](/javascript/web-development/frontend/vue/4-backend-integration/_integrating-roadmap.md)
+	1. ????????????? [/python/web-development/django/4-cms-admin/2-frontend-integration/with-vue/\_integration-using-pagex](_integration-using-pagex.md)
 ### 2.4) Back-end
 1. [x] Build up the main classes from *Django Architecture Design* document:
 	- List of model class templates:  [/python/web-development/django/3-1-models-database/\_model-class-model.py](/python/web-development/django/3-1-models-database/_model-class-model.py)

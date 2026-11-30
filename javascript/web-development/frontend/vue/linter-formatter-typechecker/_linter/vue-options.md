@@ -1,7 +1,7 @@
 LINTER FOR VUE: OPTIONS
 
     >> What is it:
-        /dev-concepts/tool-linter.md
+        /concepts-dev/tool-linter.md
 
     >> Options:
 

@@ -3,7 +3,7 @@ DJANGO > MODELS: INHERITING METHODS
 ---
 
 **Before:**
-- What is method: [/dev-concepts/oop-class-method](/dev-concepts/oop-class-method.md)
+- What is method: [/concepts-dev/oop-class-method](/concepts-dev/oop-class-method.md)
 
 **How method inheritance works:**
 

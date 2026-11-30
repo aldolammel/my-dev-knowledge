@@ -2,7 +2,7 @@
 
 ---
 
-Directus is an open-source, Node.js-based headless [CMS](/dev-concepts/cms.md) and [BaaS](/dev-concepts/BaaS.md) that acts as an [API](/api/_about.md) and no-code data studio layer on top of any new or existing SQL database.
+Directus is an open-source, Node.js-based headless [CMS](/concepts-dev/cms.md) and [BaaS](/concepts-dev/BaaS.md) that acts as an [API](/api/_about.md) and no-code data studio layer on top of any new or existing SQL database.
 
 ---
 ## Core Architecture:

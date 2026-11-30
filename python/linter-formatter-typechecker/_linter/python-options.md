@@ -3,7 +3,7 @@
 
 ---
 ## Before:
-- What is a linter tool: [/dev-concepts/tool-linter](/dev-concepts/tool-linter.md)
+- What is a linter tool: [/concepts-dev/tool-linter](/concepts-dev/tool-linter.md)
 
 ---
 ## Options:
