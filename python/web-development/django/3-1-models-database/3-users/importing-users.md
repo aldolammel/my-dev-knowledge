@@ -1,62 +1,44 @@
 #### Python > Django > Authenticated Users
-# Importing users
+# Importing Django Users
 
 ---
 ## Before:
-
 Both methods access Django's user model, but there's an important architectural difference:
-
+- When you `import User`, you're importing the Django default model that has no potential project customizations within.
 ```python
-# Not recommended:
-from django.contrib.auth.models import User
-
-# Recommended:
-from django.contrib.auth import get_user_model
+from django.contrib.auth.models import User  # NOT recommended!
+```
+- When you `import get_user_model`, you dynamically retrieve whatever user model is configured in the core settings, much more future-proof.
+```python
+from django.contrib.auth import get_user_model  # RECOMMEDED!
 User = get_user_model()
 ```
 
-- When you `import User`, you're importing the Django default model that has no potential project customizations within.
-- When you `import get_user_model`, you dynamically retrieve whatever user model is configured in the core settings, much more future-proof.
-
 ---
 
-You want to connect all authenticated users from your app in another table:
-
-## 1) import the django User table:
-In app models.py, import the django User table, and build up the new table with the attribute that connect with your users:
-            
-```python
-from django.conf import settings
-
-Class Team(models.Model):
-	name = models.CharField(max_length=40)
-	users = models.ManyToMany(settings.AUTH_USER_MODEL)
-```
-
-More about ManyToMany relationship: [relation-many-to-many](/python/web-development/django/3-1-models-database/relation-many-to-many.md)
+In case you want to connect all authenticated users to another model: 
 
 ---
-## 2) import the Team class created recently
-In app admin.py, import the Team class created recently, and register this in the CMS:
+## 1) Define the `AUTH_USER_MODEL` var in Django core:
+Explicit define who is the `AUTH_USER_MODEL` for the app through the core `settings.py` file.
 
+For projects that's not using accounts or other user management customization:
 ```python
-from .models import Team
-admin.site.register(Team)
+# Authentication
+AUTH_USER_MODEL = 'auth.User'  # Addressing the Django default solution.
 ```
 
----   
-## 3) Run `makemigrations`:
-Execute the `makemigrations` in the specific app and check the CMS to see the result.
+For projects that is using accounts sub-app (or similar) to manage its users:
+```python
+# Authentication
+AUTH_USER_MODEL = 'accounts.User'  # '<subapp_name>.<user_model_class>'
+```
 
 ---
 ## Basic about users:
-[/python/web-development/django/3-1-models-database/3-users/0-users-setup](/python/web-development/django/3-1-models-database/3-users/0-users-setup.md)
-## If you're looking for about register and login forms:
-- [user-profile-form](/python/web-development/django/9-forms/user-profile-form.md)
-- [user-register-form](/python/web-development/django/9-forms/user-register-form.md)
-- [user-change-password](/python/web-development/django/9-forms/user-change-password.md)
-- [user-login](/python/web-development/django/9-forms/user-login.md)
-- [user-logout](/python/web-development/django/9-forms/user-logout.md)
+[/python/web-development/django/3-1-models-database/3-users/_users-auth-setup](/python/web-development/django/3-1-models-database/3-users/_users-auth-setup.md)
+
+
 
 
 

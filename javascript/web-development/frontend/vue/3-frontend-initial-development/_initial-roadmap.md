@@ -16,9 +16,10 @@
 	- Or MPA: [/javascript/web-development/frontend/vue/3-frontend-initial-development/mpa-dev-part1-initial](/javascript/web-development/frontend/vue/3-frontend-initial-development/mpa-dev-part1-initial.md)
 
 ---
-## 2) Next front-end development stage:
-You should return to the main project roadmap you are following, but if you are lost, the next crucial step for Vue project with back-end, it's the back-end and front-end integrations: [/javascript/web-development/frontend/vue/4-backend-integration/\_integrating-roadmap](/javascript/web-development/frontend/vue/4-backend-integration/_integrating-roadmap.md)
-
----
 
 Done.
+
+---
+## Next front-end development stage:
+You should return to the main project roadmap you are following, but if you're lost, the next crucial step for Vue development is the integration of back-end and front-end: [/javascript/web-development/frontend/vue/4-backend-integration/\_integrating-roadmap](/javascript/web-development/frontend/vue/4-backend-integration/_integrating-roadmap.md)
+

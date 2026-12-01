@@ -4,7 +4,7 @@
 ---
 
 **Before:**
-1. [What is ERD document](database/_tools/ERD/_about.md)
+1. [What is ERD document](/database/_tools/ERD/_about.md)
 2. ERD tool (online and no-limit): https://app.diagrams.net
 
 ---

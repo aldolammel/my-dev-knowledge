@@ -1,8 +1,8 @@
 [
   "code-files",
-  "show-all-hidden-files",
   "obsidian-excalidraw-plugin",
   "global-search-and-replace",
   "obsidian-languagetool-plugin",
-  "omnisearch"
+  "omnisearch",
+  "show-all-hidden-files"
 ]

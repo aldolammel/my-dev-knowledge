@@ -39,6 +39,6 @@ How to represent when an entity inherits attributes from another entity
 
 ---
 ## Entity-Relationship Diagram (ERD)
-[/database/\_tools/ERD/\_about](database/_tools/ERD/_about.md)
+[/database/\_tools/ERD/\_about](/database/_tools/ERD/_about.md)
 ## Cardinality between Parent and Child classes:
 [inheritance](/database/_tools/ERD/inheritance.md)

@@ -10,14 +10,14 @@ export function registerNavigationGuards(router: Router): void {
         const { isAuthenticated } = useAuth();
 
         // Visitors cannot access authenticated views/pages:
-        if (to.meta.requiresAuth && !isAuthenticated) {
+        if (to.meta.requiresAuth && !isAuthenticated.value) {
             return {
                 name: "Login",
                 query: { redirect: to.fullPath },
             };
         }
         // Authenticated users cannot access a few views/pages:
-        if (to.meta.guestOnly && isAuthenticated) {
+        if (to.meta.guestOnly && isAuthenticated.value) {
             return { name: "HomeLogged" };
         }
     });

@@ -1,44 +1,24 @@
+#### JavaScript > Front-end > Vue
+# Directive
 
+---
 
-VUE.JS: DIRECTIVES
+They are special tokens (attributes) in the markup that tell the library to do something to a DOM element. They are prefixed with `v-` to indicate that they are Vue-specific.
 
-    They are special tokens (attributes) in the markup that tell the library to do something to
-    a DOM element. They are prefixed with v- to indicate that they are Vue-specific.
-
-    >> v-text
-        ./2-v-text.txt
-
-    >> v-html
-        ./2-v-html.txt
-
-    >> v-show             (any)
-
-    >> v-If
-        ./2-v-if.txt
-
-    >> v-else
-        ./2-v-else.txt
-            
-    >> v-else-if
-        ./2-v-else-if.txt
-
-    >> v-for
-        ./2-v-for.txt
-
-    >> v-on
-        ./2-v-on.txt
-
-    >> v-bind                           <---- to build URL / HREF= / SRC=, for example!
-        ./2-v-bind.txt
-
-    >> v-model
-        ./2-v-model.txt
-
-    >> v-slot
-        ./2-v-slot.txt
-
-    >> v-pre              (don't expect expression)
-    >> v-once             (don't expect expression)
-    >> v-memo             (any[])
-    >> v-cloak            (don't expect expression)
-
+| Attribute                                                                                 |
+| ----------------------------------------------------------------------------------------- |
+| [v-text](javascript/web-development/frontend/vue/vue-knowledge/directive2-v-text.md)      |
+| [v-html](javascript/web-development/frontend/vue/vue-knowledge/directive-v-html.md)       |
+| v-show                                                                                    |
+| [v-if](javascript/web-development/frontend/vue/vue-knowledge/directive-v-if.md)           |
+| [v-else](javascript/web-development/frontend/vue/vue-knowledge/directive-v-else.md)       |
+| [v-else-if](javascript/web-development/frontend/vue/vue-knowledge/directive-v-else-if.md) |
+| [v-for](javascript/web-development/frontend/vue/vue-knowledge/directive-v-for.md)         |
+| [v-on](javascript/web-development/frontend/vue/vue-knowledge/directive-v-on.md)           |
+| [v-bind](javascript/web-development/frontend/vue/vue-knowledge/directive-v-bind.md)       |
+| [v-model](javascript/web-development/frontend/vue/vue-knowledge/directive-v-model.md)     |
+| [v-slot](javascript/web-development/frontend/vue/vue-knowledge/directive-v-slot.md)       |
+| v-pre                                                                                     |
+| v-once                                                                                    |
+| v-memo                                                                                    |
+| v-cloak                                                                                   |

@@ -39,7 +39,7 @@ A store is an entity holding state and business logic that isn't bound to your C
 
 Data-flow of a real Vue Pinia usage: [/python/web-development/django/useful-sub-apps/pagex/docs/django-with-vue-integration.excalidraw](/python/web-development/django/useful-sub-apps/pagex/docs/django-with-vue-integration.excalidraw)
 
-Pinia user authentication work-flow: [/javascript/web-development/frontend/vue/component-libraries/pinia/authentication-workflow](/javascript/web-development/frontend/vue/component-libraries/pinia/authentication-workflow.md)
+Pinia user authentication work-flow: [/javascript/web-development/frontend/vue/3-frontend-initial-development/authentication-workflow](/javascript/web-development/frontend/vue/3-frontend-initial-development/authentication-workflow.md)
 
 ---
 ## 1) Which Vue build-tool are you using?
@@ -91,7 +91,7 @@ In `/frontend/package.json` define the limit version for Pinia updates (it shoul
 
 ---
 ## 3) Integration:
-[/javascript/web-development/frontend/vue/component-libraries/pinia/1-overview-how-to-create-data](/javascript/web-development/frontend/vue/component-libraries/pinia/1-overview-how-to-create-data.md)
+[/javascript/web-development/frontend/vue/component-libraries/pinia/_integration](/javascript/web-development/frontend/vue/component-libraries/pinia/_integration.md)
 
 ---
 ## For Vue 2 projects, use Vuex:

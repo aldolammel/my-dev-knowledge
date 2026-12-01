@@ -6,30 +6,30 @@
 
 ---
 ## In `/apps/subapp/views.py`:
+Creating a class that inherits the most basic Django views, perfect to create your own view class:
 ```python
 from django.shortcuts import render
 from django.views import View
-from .models import Recipe  # hypothetical class just for example purposes.
+from . import models  
 
 
-# Creating a class that inherits the most basic Django views, perfect to create your own view class.
-# In this case, 'View' class:
+# Creating a View-class that's inheriting the built-in 'View' view-class benefits:
 class RecipeView(View):
-    # To show data from database:
+    # To show data from db:
     def get(self, request):
-        form = Recipe()
+        form = models.Recipe()  # hypothetical Model-class just for example purposes.
         context = {
-            'form': form,
+            'my_form': form,
         }
         return render(request, 'recipes/list.html', context)
 
-    # To update data to database:
+    # To update data to db:
     def post(self, request):
         form = Recipe(request.POST)
         if form.is_valid():
             form.save()
         context = {
-            'form': form,
+            'my_form': form,
         }
         return render(request, 'recipes/detail.html', context)
 
@@ -37,6 +37,7 @@ class RecipeView(View):
 
 ---
 ## In `/apps/subapp/urls.py`:
+Once you got your context, let's expose it to the Django core (that will expose it to the world):
 ```python
 from django.urls import path
 from . import views
@@ -54,7 +55,7 @@ urlspatterns = [
 
 ---
 ## In `/apps/subapp/templates/xxxxx/list.html` (list-template):
-```python
+```html
 <html>
     <body>
         # checking if there's some recipe in the View Context of this URL:

@@ -32,7 +32,7 @@ Creating the bridge in between:
 - The book was written by `one or many` authors.
 - The author writes `none or many` books.
 - Once `map_book_author` (*Map Table*) exists in between, both original tables only preserve their relationship with the opposite table;
-- *Map Table* always tied itself to original tables using a [One-to-Many](database/_tools/ERD/one-to-many.md) relation;
+- *Map Table* always tied itself to original tables using a [One-to-Many](/database/_tools/ERD/one-to-many.md) relation;
 - *Map Table* is a good opportunity to use *Composite Key* to build its Primary Key based on both original tables' PK.
 - The "many" (Crow's foot symbol) side always requires to be connected directly in a FK (commonly something like `something_id`).
 - Cardinality descriptions always are from the PK perspective to the FK (map table), e.g., "Book written by author" and "Author writes the book".

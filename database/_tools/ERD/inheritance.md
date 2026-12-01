@@ -13,7 +13,7 @@ In Crow's Foot (and ER modeling generally), when a child entity's PK is also the
 ---
 ## Cardinality between Parent and Child entities/tables:
 
-![](database/_tools/ERD/imgs/erd_inherits.png)
+![](/database/_tools/ERD/imgs/erd_inherits.png)
 
 **Notice:**
 - To use the *Supertype/Subtype* benefits, the relationship type must be [one-to-one](/database/_tools/ERD/one-to-one.md) or [one-to-many](/database/_tools/ERD/one-to-many.md);
@@ -27,7 +27,7 @@ In Crow's Foot (and ER modeling generally), when a child entity's PK is also the
 
 If you want to create a NON-parent-child relationship between entities, NEVER connect both PK directly, forcing one of them to be a FK simultaneously.
 
-![](database/_tools/ERD/imgs/erd_inherits-not-needed.png)
+![](/database/_tools/ERD/imgs/erd_inherits-not-needed.png)
 
 
 

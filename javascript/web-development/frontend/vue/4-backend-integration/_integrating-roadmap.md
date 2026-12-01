@@ -1,4 +1,3 @@
-
 #### JavaScript > Front-end > Vue
 # Integrating back-end and front-end
 
@@ -12,10 +11,8 @@
 	- SPA: [/javascript/web-development/frontend/vue/4-backend-integration/spa-dev-part2-integrating](/javascript/web-development/frontend/vue/4-backend-integration/spa-dev-part2-integrating.md)
 	- Or MPA: [/javascript/web-development/frontend/vue/4-backend-integration/mpa-dev-part2-integrating](/javascript/web-development/frontend/vue/4-backend-integration/mpa-dev-part2-integrating.md)
 
----
-## 2) Next front-end development stage: ??????????????????????????????????????????
-You should return to the main project roadmap you are following, but if you are lost, the next crucial step for Vue project xxxxxxxxxxxxxxxxxxxxxxxxx: /xxxxxxxxxxxxxxxxxxxxx
-
----
-
 Done.
+
+---
+## Next front-end development stage: ??????????????????????????????????????????
+You should return to the main project roadmap you are following, but if you are lost, the next crucial step for Vue project xxxxxxxxxxxxxxxxxxxxxxxxx: /xxxxxxxxxxxxxxxxxxxxx

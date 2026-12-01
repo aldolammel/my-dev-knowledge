@@ -11,7 +11,7 @@ Shorthand: `1:1`
 
 This the least common type of relationship, but it’s the easiest to visualize. In this relationship, there is one and only one record on each side of the relationship. Each row in a table is connected to a single row in another table. The only crucial detail to be aware is about the business rule: if a relationship-end is mandatory, define which one is mandatory.
 
-![](database/_tools/ERD/imgs/erd_one-to-one.png)
+![](/database/_tools/ERD/imgs/erd_one-to-one.png)
 
 Notice:
 - The person has `none or one` ID card.

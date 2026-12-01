@@ -9,5 +9,5 @@ This distro already brings the Nginx repo in its `apt update` list to check ([/o
 
 ---
 ## Nginx installation:
-[install](server/web-server/nginx/install.md)
+[install](/server/web-server/nginx/install.md)
 

@@ -14,9 +14,9 @@ Constraints are essential because they:
 
 ---
 
-PRIMARY KEY: [constraint-type-primary-key](database/constraint-type-primary-key.md)
-FOREIGN KEY:[constraint-type-foreign-key](database/constraint-type-foreign-key.md)
-NOT NULL:[constraint-type-not-null](database/constraint-type-not-null.md)
-UNIQUE:[constraint-type-unique](database/constraint-type-unique.md)
-CHECK:[constraint-type-check](database/constraint-type-check.md)
-DEFAULT:[constraint-type-default](database/constraint-type-default.md)
+PRIMARY KEY: [constraint-type-primary-key](/database/constraint-type-primary-key.md)
+FOREIGN KEY:[constraint-type-foreign-key](/database/constraint-type-foreign-key.md)
+NOT NULL:[constraint-type-not-null](/database/constraint-type-not-null.md)
+UNIQUE:[constraint-type-unique](/database/constraint-type-unique.md)
+CHECK:[constraint-type-check](/database/constraint-type-check.md)
+DEFAULT:[constraint-type-default](/database/constraint-type-default.md)

@@ -3,13 +3,13 @@
 
 ---
 ## Before:
-- [x] This temporary solution makes sense only before the [Pinia](/javascript/web-development/frontend/vue/component-libraries/pinia/_install.md) implementation and just for development test purposes.
+- [x] This temporary solution makes sense only before any real user authentication: [Axios + Pinia solution](javascript/web-development/frontend/vue/4-backend-integration/authentication.md)
 - [x] Assuming you are using some kind of front-end local `.env` file: [/environment-variables/env-for-local/in-frontend/env](/environment-variables/env-for-local/in-frontend/env.md)
 - [x] Assuming you are using [Vite](/javascript/build-tools/vite/_install.md) as JS build-tool.
 
 ---
 ## Quick review about Vue auth logic work-flow:
-- [x] [/javascript/web-development/frontend/vue/component-libraries/pinia/authentication-workflow](/javascript/web-development/frontend/vue/component-libraries/pinia/authentication-workflow.md)
+- [x] [/javascript/web-development/frontend/vue/3-frontend-initial-development/authentication-workflow](/javascript/web-development/frontend/vue/3-frontend-initial-development/authentication-workflow.md)
 
 ---
 ## 1) Create `.env` var to simulate user authentication:

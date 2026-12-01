@@ -9,7 +9,7 @@
 
 A self-referential (also known as recursive) relationship is one that links to another row in the same table. This is used for specific situations, for example, if you have a table for users and the user can have a boss. This boss would be another user, so the attribute (e.g.) `report_to_id` would be another row in the same table.
 
-![](database/_tools/ERD/imgs/erd_self-referential.png)
+![](/database/_tools/ERD/imgs/erd_self-referential.png)
 
 **Notice:**
 - The user manages `none or one` user.

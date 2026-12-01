@@ -36,7 +36,7 @@ If you want to print the user (`username` or `first_name` or `last_name`) on the
 
 ---
 ## MORE ABOUT USER:
-- If you want to build the entire registering flow, including Django configs, look this: [/python/web-development/django/3-1-models-database/3-users/2-extending-users](/python/web-development/django/3-1-models-database/3-users/2-extending-users.md)
+- If you want to build the entire registering flow, including Django configs, look this: [/python/web-development/django/3-1-models-database/3-users/frontend-needs-user-auth](/python/web-development/django/3-1-models-database/3-users/frontend-needs-user-auth.md)
 - For customize the User Register Form:  same link as above.
 - If you're looking for how to import users in your models.py classes: [/python/web-development/django/3-1-models-database/3-users/importing-users](/python/web-development/django/3-1-models-database/3-users/importing-users.md)
 

@@ -84,7 +84,7 @@ Never use the database called "postgres". This is the default db and it cannot b
 ### 1B) Using Terminal
 
             1B.PRE) Update the collation version:
-[collation-updating](database/PostgreSQL/collation-updating.md)
+[collation-updating](/database/PostgreSQL/collation-updating.md)
 
 
             1B.1) Define with encoding for your project db:

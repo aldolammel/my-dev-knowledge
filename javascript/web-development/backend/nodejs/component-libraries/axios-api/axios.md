@@ -69,7 +69,7 @@ In `/frontend/package.json` define the limit version for Axios updates (it shoul
 
 ---
 ## 3) Integrations:
-- For Vue.js: [/javascript/web-development/frontend/vue/component-libraries/axios/integration-with-vue](/javascript/web-development/frontend/vue/component-libraries/axios/integration-with-vue.md)
+- For Vue.js: [/javascript/web-development/frontend/vue/component-libraries/axios/_integration-with-vue](/javascript/web-development/frontend/vue/component-libraries/axios/_integration-with-vue.md)
 
 ---
 ## For simplest solution in JS:

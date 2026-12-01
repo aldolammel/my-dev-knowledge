@@ -3,7 +3,7 @@
 
 ---
 ## Before:
-- What is ERD: [/database/\_tools/ERD/\_about](database/_tools/ERD/_about.md)
+- What is ERD: [/database/\_tools/ERD/\_about](/database/_tools/ERD/_about.md)
 
 **1) Make sure you got GraphViz installed (not-in-virtual-env):**
 Windows:

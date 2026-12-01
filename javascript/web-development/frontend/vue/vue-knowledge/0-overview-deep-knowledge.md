@@ -1,4 +1,4 @@
-#### JavaScript > Vue
+#### JavaScript > Front-end > Vue
 # Vue knowledge
 
 ---

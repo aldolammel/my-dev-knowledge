@@ -1,5 +1,5 @@
 #### Python > Django > Views > Class-based
-# Using basic inherit
+# Using basic inherit (`View`)
 
 ---
 
@@ -16,7 +16,7 @@ All other view-classes!
 ```python
 from django.views import View
 
-class MyOwnTestView(View):  # This 'View' in classname is a convention.
+class MyOwnTestView(View):  # This 'View' as suffix in the classname is a convention!
     def get(self, request, *args, **kwargs):
         return HttpResponse("Hello, this is a GET request")
     def post(self, request, *args, **kwargs):

@@ -2,7 +2,7 @@ REGISTERING: CUSTOMIZING THE FRONT-END FORM
 
 ---
 
-This is part of this roadmap to extend the user management: [/python/web-development/django/3-1-models-database/3-users/2-extending-users](/python/web-development/django/3-1-models-database/3-users/2-extending-users.md)
+This is part of this roadmap to extend the user management: [/python/web-development/django/3-1-models-database/3-users/frontend-needs-user-auth](/python/web-development/django/3-1-models-database/3-users/frontend-needs-user-auth.md)
 
 ---
 
