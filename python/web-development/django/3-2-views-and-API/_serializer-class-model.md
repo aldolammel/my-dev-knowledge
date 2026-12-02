@@ -127,8 +127,9 @@ class MenuSerializer(serializers.ModelSerializer):
 	# Nested Fields (other serializer-based) declaration:
 	links = MenuLinkSerializer(
 		many=True,
-		source="menu_links",
+		source="menu_links",  # CRUCIAL!
 		read_only=True,
+		allow_null=True,
 	)
 	
 	# ...

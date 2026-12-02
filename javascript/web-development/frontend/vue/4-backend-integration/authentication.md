@@ -200,11 +200,16 @@ import { useAuthStore } from "@/stores/auth";
 // Declarations:
 // ...
 
-// Installing Vue plugins:
+// Installing Vue plugins - part 1/2:
 // ...
 
 // Restoring session before router's first navigation (so guards know the user):
+// For SPA products, keep it right before the Router use!
+// DEV INFO: if it's placed after router, the navigation becomes not reliable, specially about the Guards actions.
 await useAuthStore(pinia).init();
+
+// Installing Vue plugins - part 2/2:
+// E.g. app.use(router);
 
 // ...
 ```

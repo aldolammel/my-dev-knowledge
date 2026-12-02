@@ -3,8 +3,8 @@
 
 ---
 ## Before:
-- Assuming you have done the previous steps from this roadmap: [/python/web-development/django/0-new-project/api](/python/web-development/django/0-new-project/api.md)
-- What are list-view and detail-view: [/python/web-development/django/4-cms-admin/\_about](/python/web-development/django/4-cms-admin/_about.md)
+- ==Assuming you have done the previous steps from this roadmap:== [/python/web-development/django/0-new-project/api](/python/web-development/django/0-new-project/api.md)
+- What are *list-view* and *detail-view*: [/python/web-development/django/4-cms-admin/\_about](/python/web-development/django/4-cms-admin/_about.md)
 
 ---
 ## Link field for a CMS list-view:
@@ -37,7 +37,7 @@ class SomethingAdmin(...):
 	# Defining method field labels:
     json_preview.short_description = "JSON" # type: ignore[attr-defined]
 ```
-If you need a URL builder: [/python/web-development/django/utils/aldo-url-builder.py](/python/web-development/django/utils/aldo-url-builder.py)
+If you need a URL builder to use like the example below: [/python/web-development/django/utils/aldo-url-builder](/python/web-development/django/utils/aldo-url-builder.md)
 
 ---
 ## Link field for a CMS detail-view:
@@ -55,7 +55,7 @@ class SomethingAdmin(...):
 	# All fields exclusively for the CMS' EXISTING object detail-view:
 	fieldsets = (
 	    (
-	        ...,
+	        # ...,
 	        {
 	            "fields": (
 	                # ...,
@@ -68,8 +68,9 @@ class SomethingAdmin(...):
 	# ...
 	
 	def get_fieldsets(self, request, obj=None):
-	    """..."""
+	    """Built-in method that brings all data from fieldsets of the admin class."""
 	    return self.add_fieldsets if not obj else self.fieldsets
 ```
+About `get_fieldsets()`: [/python/web-development/django/4-cms-admin/method-get_fieldsets](/python/web-development/django/4-cms-admin/method-get_fieldsets.md)
 
 ---

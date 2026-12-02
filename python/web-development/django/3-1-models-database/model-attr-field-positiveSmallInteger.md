@@ -11,7 +11,9 @@ Typical Size:
 Signed Range:
 0 to 32,767 (It uses the same 2-byte storage as SmallIntegerField but restricts values to positive numbers and zero, enforced by Django).
 
-E.g.
+---
+## Examples:
+### Basic
 ```python
 pos_on_menu = models.PositiveSmallIntegerField(
 	default=0,
@@ -20,24 +22,28 @@ pos_on_menu = models.PositiveSmallIntegerField(
 	help_text="",
 )
 ```
-Using `choices` argument:
+### Drop-down field
 ```python
 class Something(...):
-    # Recommended to set this in app's consts.py:
-    STATUS_CHOICES = [
-        (1, "Pending"),
-        (2, "Active"),
-        (3, "Completed"),
-    ]
-    # Using the choices argument in a class attribute:
-    status = models.PositiveSmallIntegerField(
-	    choices=STATUS_CHOICES,
-	    # default=1,  # Uncomment it if you wanna force a default value (already selected).
-	    null=True,
-	    blank=False,
-	    verbose_name="xxxxxxxxx",
+	class FavoriteFruit(models.IntegerChoices):  # Avoid to work with TextChoices if you're attached it to a non-string/char/text field-class.
+		ORANGE = 1, "Orange is the best fruit"
+		BANANA = 2, "Banana is the best fruit"
+		AVOCADO = 3, "Avocado is the best fruit"
+
+	favorite_fruit = models.PositiveSmallIntegerField(
+		choices=FavoriteFruit.choices,
+		default=FavoriteFruit.ORANGE,
+		verbose_name="xxxxxx",
 		help_text="",
 	)
+```
+Case you need to work with string instead of integers as a value (useful to store codes, identifiers), use [CharField()](/python/web-development/django/3-1-models-database/model-attr-field-char.md) with `choices` argument.
+### Drop-down tip: printing out the `choices` readable label, not their value
+If you print `favorite_fruit`, the output will be the value (e.g., `1`), but if you wanna use the readable label ("Orange is the best fruit") Django auto-create a method for this:
+```python
+# get_FIELDNAME_display()
+print(obj.get_favorite_fruit_display())
+# Output: "Orange is the best fruit"
 ```
 
 ---

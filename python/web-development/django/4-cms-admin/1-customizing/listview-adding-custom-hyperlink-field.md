@@ -3,7 +3,7 @@
 
 ---
 
-In `admin.py`:
+In `admin.py`, you can create a new column when you create a custom field that exists just here, not coming from any model:
 ```python
 from django.utils.html import format_html
 from . import models

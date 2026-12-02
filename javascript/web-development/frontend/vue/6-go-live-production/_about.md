@@ -3,11 +3,22 @@
 
 ---
 ## x) xxxxxxxxxxxxx:
-X) (Your project on Prod) When you are ready to ship your app to production, run the following:
+X.X) (Your project on Prod) When you are ready to ship your app to production, run the following:
 ```bash
+# Inside the /frontend/
 npm run build
+# Or anywhere:
+npm --prefix frontend run build
 ```
 This will create a production-ready build of your app in the project's `./dist` directory.
+
+X.X) Serves the built `dist/` bundle locally to verify the production build before deploying:
+```bash
+# Inside the /frontend/
+npm run preview
+# Or anywhere:
+npm --prefix frontend run preview
+```
 
 ---
 ## X) Front-end's `.env`:

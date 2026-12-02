@@ -3,11 +3,10 @@
 
 ---
 
-Vue SFC (`.vue` files) supports `<style>` blocks with pre-processors like `.sass`/`.scss`. 
+[Vue.js](/javascript/web-development/frontend/vue/_about.md) SFC (`.vue` files) supports `<style>` blocks with pre-processors like `.sass`/`.scss`. 
 
-After installing this package below, you can write like this in `.vue` files, e.g.:
-```html
-<style lang="scss" scoped>
+After installing, you can write CSS like through any [SFC](/concepts-dev/sfc.md) `<style>` tag, e.g.:
+```scss
 .container {
 	.title {
 		color: blue;
@@ -17,24 +16,27 @@ After installing this package below, you can write like this in `.vue` files, e.
 		}
 	}
 }
-</style>
 ```
 
 ---
-## 1) Install the SASS/SCSS Compiler:
+## 1) Install the SASS/SCSS compiler:
 [/web-development/frontend/css/scss/\_installing-scss-compiler](/web-development/css/scss/_installing-scss-compiler.md)
 
 ---
-## 2) Integrate it with the project build-tool:
+## 2) Integrate it to the project's build-tool:
 - For Vite: [/web-development/css/scss/build-tool-vite-integration](/web-development/css/scss/build-tool-vite-integration.md)
-- For Vue-CLI: /xxxxxxxxxxx
-- For Nuxt: /xxxxxxxxxx
+- For Vue-CLI: /xxxxx
+- For Nuxt: /xxxx
 
 ---
-## 3) (If applicable) In all Vue components (`.vue`) using CSS, include the language in `<style>` tag:
-E.g., `.scss`/`.sass`:
+## 4) (If applicable) For SFCs using custom CSS into their `<style>` tag:
+Case the project got `.vue` files that are using CSS directly in their `<style>` tag, you should declare that CSS compiler the project's using, and isolate those styles applying `scoped` in the tag. E.g., `.scss`/`.sass`:
 ```html
-<style lang="scss" scoped>
+<script ...></script>
+
+<template>...</template>
+
+<style lang="scss" scoped>...</style>
 ```
 No worries about this if you don't reach this part of the front-end's development yet.
 

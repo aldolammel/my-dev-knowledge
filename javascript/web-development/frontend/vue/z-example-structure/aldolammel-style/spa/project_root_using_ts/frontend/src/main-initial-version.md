@@ -1,12 +1,12 @@
-## Minimal Vue main file initialization:
-Compatible with JavaScript (`main.js`) or TypeScript (`main.ts`) version:
+## Minimal Vue initialization file:
+In `/frontend/src/main.ts` (or `.js`):
 ```js
 // Importing:
 import { createApp } from 'vue'
 import App from './App.vue'
 
 // CSS globals:
-// They're declared in HTML header!
+import "./assets/styles/app.css";
 
 // Declarations:
 const app = createApp(App);
@@ -24,3 +24,11 @@ app.mount("#app");
 ---
 ## And delete the files:
 `/frontend/src/style.css`
+
+---
+## Tip:
+If you are using a build-tool like Vite, avoid to use paths with `./`. Instead, use `@/`. More about:
+- Vite: [/javascript/build-tools/vite/\_install](/javascript/build-tools/vite/_install.md)
+
+---
+

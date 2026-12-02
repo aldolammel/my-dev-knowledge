@@ -2,8 +2,12 @@
 # `.scss`/`.sass` integrated with Vite build-tool
 
 --- 
+## Before:
+- Assuming you are using Vite as build-tool in the project: [/javascript/build-tools/vite/\_install](/javascript/build-tools/vite/_install.md)
+
+---
 ## 1) Enable the use of global variables through SCSS/SASS files:
-In `/frontend/vite.config.js` or `/frontend/vite.config.ts`:
+In `/frontend/vite.config.ts` or `.js`:
 ```js
 //...
 
@@ -22,6 +26,14 @@ export default defineConfig({
 	//...
 })
 ```
+
+---
+## 2) Create and integrate the `vars.scss` file:
+[/web-development/css/scss/variables-across-components](/web-development/css/scss/variables-across-components.md)
+
+---
+
+Done.
 
 ---
 ## For `.less` (an alternative Vite built-in solution too):

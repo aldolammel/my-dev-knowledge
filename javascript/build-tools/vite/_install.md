@@ -69,14 +69,14 @@ npm create vite@latest
 - [x] 3.1) In `/frontend/vite.config.js` (or `.ts`) file:
 ```js
 //...
-import path from "path";
+import { fileURLToPath, URL } from "node:url"; // Handles URL paths more reliably instead of 'path'!
 
 export default defineConfig({
 	plugins: [...],
 	resolve: {
 		alias: {
 			// "@" in Vite means the path starts from ./src folder, no matter how deep's the caller:
-			"@": path.resolve(path.dirname(new URL(import.meta.url).pathname), "./src"),
+			"@": fileURLToPath(new URL("./src", import.meta.url)),
 		},
 	},
 	// Defining what folder Vite will compile the project when it's ready to production environment:

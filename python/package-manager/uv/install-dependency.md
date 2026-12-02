@@ -60,6 +60,18 @@ uv pip list
 ```
 
 ---
+## 3) (Optional) Define that version range the dependency could update/upgrade:
+In `/your_project/pyproject.toml`, find the dependency and define the version(s):
+```toml
+# Example:
+"pycountry>=26.2.16", # minimal version
+# or
+"pycountry==26.2.16", # exactly  version
+# or 
+"pycountry>=26.2.16,<27", # upper-bound range
+```
+
+---
 ## Update dependencies with UV:
 [/python/package-manager/uv/upgrade-dependencies](/python/package-manager/uv/upgrade-dependencies.md)
 ## Uninstall dependency with UV:

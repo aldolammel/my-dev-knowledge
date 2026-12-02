@@ -8,9 +8,10 @@ Requiring the max_length parameter to define the maximum number of characters, t
 Field look-like on front-end:
 - Single line field.
 
-**Examples:**
-
-Basic: `CharField()` field class the default value is an empty string (`''`) and `null=True` should be avoided.
+---
+## Examples:
+### Basic
+`CharField()` field class the default value is an empty string (`''`) and `null=True` should be avoided.
 ```python
 class Something(...):
 	first_name = models.CharField(
@@ -21,7 +22,7 @@ class Something(...):
 		help_text="",
 	)
 ```
-Advanced:
+### Advanced
 ```python
 class Something(...):
 	first_name = models.CharField(
@@ -37,16 +38,29 @@ class Something(...):
 		],
 	)
 ```
-Drop-down field:
+### Drop-down field
 ```python
 class Something(...):
-	front_type = models.CharField(
+	class FavoriteFruit(models.TextChoices):  # Avoid to work with IntegerChoices if you're attached it to non-integer field-class.
+		ORANGE = "orange", "Orange is the best fruit"
+		BANANA = "banana", "Banana is the best fruit"
+		AVOCADO = "avocado", "Avocado is the best fruit"
+		
+	favorite_fruit = models.CharField(
 		max_length=consts.INT_GENERIC_MAX,  # Database level checking.
-		choices=consts.CHOICES_SOMETHING,
-		default=consts.INT_SOMETHING_DEF,
+		choices=FavoriteFruit.choices,
+		default=FavoriteFruit.ORANGE,
 		verbose_name="xxxxxx",
 		help_text="",
 	)
+```
+For better performance: use `IntegerChoices` associated to any *field class* based on *integer* and that accept `choices` as argument like [PositiveSmallIntegerField](/python/web-development/django/3-1-models-database/model-attr-field-positiveSmallInteger.md).
+### Drop-down tip: printing out the `choices` readable label, not their value
+If you print `favorite_fruit`, the output will be the value (e.g., `orange`), but if you wanna use the readable label ("Orange is the best fruit") Django auto-create a method for this:
+```python
+# get_FIELDNAME_display()
+print(obj.get_favorite_fruit_display())
+# Output: "Orange is the best fruit"
 ```
 
 ---

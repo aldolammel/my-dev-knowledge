@@ -45,8 +45,8 @@ my_project/
 │   │   │   │   └── ...
 │   │   │   │
 │   │   │   ├── styles/                  # Files to imported in components or main.js.
-│   │   │   │   ├── app.scss             # Everything about this project product styling.
-│   │   │   │   ├── css-framework.scss   # It imports CSS framework installed.
+│   │   │   │   ├── app.css              # Everything about this project product styling.
+│   │   │   │   ├── css-framework.css    # Use it for CSS framework needs if installed.
 │   │   │   │   └── ...
 │   │   │   │
 │   │   │   ├── icons/
@@ -161,8 +161,8 @@ my_project/
 │   │   │   │   └── ...
 │   │   │   │
 │   │   │   ├── styles/
-│   │   │   │   ├── app.scss
-│   │   │   │   ├── css-framework.scss
+│   │   │   │   ├── app.css
+│   │   │   │   ├── css-framework.css
 │   │   │   │   └── ...
 │   │   │   │
 │   │   │   ├── icons/

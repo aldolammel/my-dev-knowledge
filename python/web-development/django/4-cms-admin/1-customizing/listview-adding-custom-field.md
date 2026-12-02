@@ -3,8 +3,7 @@
 
 ---
 
-In `admin.py`:
-You can create a new column when you create a custom field that exists just here, not coming from some model, for example.
+In `admin.py`, you can create a new column when you create a custom field that exists just here, not coming from any model:
 ```python
 from . import models
 
