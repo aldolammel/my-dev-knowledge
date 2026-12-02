@@ -42,7 +42,7 @@ axios.defaults.baseURL = import.meta.env.VITE_BASE_URL;  // Where Django's runni
 - [ ] Make a choice:
 	- 2A) This project doesn't need any user authentication.
 	- 2B) This project needs user authentication, but right now gimme the fatest implementation solution for initial development: [/javascript/web-development/frontend/vue/3-frontend-initial-development/authentication-simulator](/javascript/web-development/frontend/vue/3-frontend-initial-development/authentication-simulator.md)
-	- 2C) This project needs user authentication and I need the final solution since the beginning: [javascript/web-development/frontend/vue/4-backend-integration/authentication](javascript/web-development/frontend/vue/4-backend-integration/authentication.md)
+	- 2C) This project needs user authentication and I need the final solution since the beginning: [/javascript/web-development/frontend/vue/4-backend-integration/authentication](/javascript/web-development/frontend/vue/4-backend-integration/authentication.md)
 
 ---
 

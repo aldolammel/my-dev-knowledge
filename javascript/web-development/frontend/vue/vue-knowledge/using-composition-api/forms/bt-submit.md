@@ -1,6 +1,6 @@
 VUE WITH FORMS: SUBMIT BUTTON
 
-To make a real clickable button, you need to use the directive `v-on` (`@`): [javascript/web-development/frontend/vue/vue-knowledge/directive-v-on](javascript/web-development/frontend/vue/vue-knowledge/directive-v-on.md)
+To make a real clickable button, you need to use the directive `v-on` (`@`): [/javascript/web-development/frontend/vue/vue-knowledge/directive-v-on](/javascript/web-development/frontend/vue/vue-knowledge/directive-v-on.md)
 
 E.g.
 

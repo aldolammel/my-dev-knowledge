@@ -34,7 +34,7 @@ Done.
 ## Pinia data-flow:
 [/javascript/web-development/frontend/vue/component-libraries/pinia/pinia-data-flow](/javascript/web-development/frontend/vue/component-libraries/pinia/pinia-data-flow.md)
 ## Vue user authentication:
-Using Axios and Pinia: [javascript/web-development/frontend/vue/4-backend-integration/authentication](javascript/web-development/frontend/vue/4-backend-integration/authentication.md)
+Using Axios and Pinia: [/javascript/web-development/frontend/vue/4-backend-integration/authentication](/javascript/web-development/frontend/vue/4-backend-integration/authentication.md)
 
 
 

@@ -19,7 +19,7 @@ Soon...
 ## Authentication-simulation:
 Faster solution for initial front-end development: [/javascript/web-development/frontend/vue/3-frontend-initial-development/authentication-simulator](/javascript/web-development/frontend/vue/3-frontend-initial-development/authentication-simulator.md)
 ## Authentication strategies:
-[javascript/web-development/frontend/vue/4-backend-integration/authentication](javascript/web-development/frontend/vue/4-backend-integration/authentication.md)
+[/javascript/web-development/frontend/vue/4-backend-integration/authentication](/javascript/web-development/frontend/vue/4-backend-integration/authentication.md)
 
 
 

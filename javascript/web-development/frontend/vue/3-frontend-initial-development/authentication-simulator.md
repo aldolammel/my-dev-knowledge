@@ -3,7 +3,7 @@
 
 ---
 ## Before:
-- [x] This temporary solution makes sense only before any real user authentication: [Axios + Pinia solution](javascript/web-development/frontend/vue/4-backend-integration/authentication.md)
+- [x] This temporary solution makes sense only before any real user authentication: [Axios + Pinia solution](/javascript/web-development/frontend/vue/4-backend-integration/authentication.md)
 - [x] Assuming you are using some kind of front-end local `.env` file: [/environment-variables/env-for-local/in-frontend/env](/environment-variables/env-for-local/in-frontend/env.md)
 - [x] Assuming you are using [Vite](/javascript/build-tools/vite/_install.md) as JS build-tool.
 

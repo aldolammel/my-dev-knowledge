@@ -4,6 +4,6 @@ HOW TO DISABLE A BUTTON DYNAMICALLY:
 <button :disabled="product.quantity <= 1" ...>Remove</button>
 ```
 
-For more about `v-bind`: [javascript/web-development/frontend/vue/vue-knowledge/directive-v-bind](javascript/web-development/frontend/vue/vue-knowledge/directive-v-bind.md)
+For more about `v-bind`: [/javascript/web-development/frontend/vue/vue-knowledge/directive-v-bind](/javascript/web-development/frontend/vue/vue-knowledge/directive-v-bind.md)
 
 

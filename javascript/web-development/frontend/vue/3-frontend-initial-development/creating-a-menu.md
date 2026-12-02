@@ -30,7 +30,7 @@ Using [Vue Router](/javascript/web-development/frontend/vue/component-libraries/
   
 <style scoped></style>
 ```
-Those `:` before argument `to` means `v-bind`: [javascript/web-development/frontend/vue/vue-knowledge/directive-v-bind](javascript/web-development/frontend/vue/vue-knowledge/directive-v-bind.md)
+Those `:` before argument `to` means `v-bind`: [/javascript/web-development/frontend/vue/vue-knowledge/directive-v-bind](/javascript/web-development/frontend/vue/vue-knowledge/directive-v-bind.md)
 
 **For MPA:**
 ```html
