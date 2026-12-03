@@ -7,16 +7,48 @@
 - Assuming the initial development roadmap is completely done: [/javascript/web-development/frontend/vue/3-frontend-initial-development/spa-dev-part1-initial](/javascript/web-development/frontend/vue/3-frontend-initial-development/spa-dev-part1-initial.md)
 
 ---
-## x) (If applicable) Authentication integration:
-- [ ] Integration based on the project strategy: [/javascript/web-development/frontend/vue/4-backend-integration/authentication](/javascript/web-development/frontend/vue/4-backend-integration/authentication.md)
+## 1) (If applicable) Authentication integration:
+- [x] Integration based on the project strategy: [/javascript/web-development/frontend/vue/4-backend-integration/authentication](/javascript/web-development/frontend/vue/4-backend-integration/authentication.md)
 
 ---
 ## x) (If applicable) Feature integration:
-- [ ] x.1) Building the project's special feature 1
-- [ ] x.2) Building the project's special feature 2
-- [ ] x.3) Building the project's special feature 3
-- [ ] x.4) User profile management.
-- [ ] x.5) Account management.
+(Repeatable) For each project feature that demands integration between back and front:
+- [ ] You already have the feature endpoint available ?????????????????????????????????????????????????????????????????????????????????????????????????????????????
+- [ ] (If applicable) For TypeScript, declare the types in `/frontend/src/types/<endpointname>.ts`:
+E.g.:
+```ts
+// e.g. /profile.ts:
+export interface ProfileData {
+	lang_writing: string;
+	country: string;
+	bio: string;
+	avatar: string | null;
+	url: string;
+	created_at: string;
+}
+
+export interface PublicProfile {
+	id: number;
+	username: string;
+	profile_data: ProfileData;  // a nested serializer!
+}
+```
+- [ ] Create the *service module* that encapsulates HTTP requests for a specific feature/resource in `/frontend/src/api/<endpointname>.ts`:
+E.g.:
+```ts
+import { http } from "@/api/http";
+import type { PublicProfile } from "@/types/profile";
+
+export const usersApi = {
+    async profile(username: string): Promise<PublicProfile> {
+        const { data } = await http.get<PublicProfile>(`api/users/${encodeURIComponent(username)}/`);
+        return data;
+    },
+};
+```
+- [ ] xxxxxxxxxxxxxx
+- [ ] xxxxxxxx
+- [ ] xxxxxxxxxx
 
 ---
 ## x) Finalization:

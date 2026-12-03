@@ -48,8 +48,8 @@ class ExampleModelViewSet(viewsets.ReadOnlyModelViewSet):
     #     """Built-in method to customize even more the qs."""
     #     pass
 ```
-- More about `prefetch_related()` method: [/python/web-development/django/3-1-models-database/method-prefetch_related](/python/web-development/django/3-1-models-database/method-prefetch_related.md)
 - More about `select_related()` method: [/python/web-development/django/3-1-models-database/method-select_related](/python/web-development/django/3-1-models-database/method-select_related.md)
+- More about `prefetch_related()` method: [/python/web-development/django/3-1-models-database/method-prefetch_related](/python/web-development/django/3-1-models-database/method-prefetch_related.md)
 - More about `get_queryset()` method: [/python/web-development/django/3-2-views-and-API/method-get_queryset.py](/python/web-development/django/3-2-views-and-API/method-get_queryset.py)
 
 ---

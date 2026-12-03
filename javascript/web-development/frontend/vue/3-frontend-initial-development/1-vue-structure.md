@@ -35,7 +35,8 @@ my_project/
 │   │
 │   ├── src/                   # Where Vue project is. Vite build-tool watches this folder!
 │   │   ├── api/               # Axios layer. Views/stores never call Axios directly.
-│   │   │   ├── auth.ts        # Axios instance (baseURL, interceptors, CSRF/token).
+│   │   │   ├── http.ts        # Axios instance (baseURL, interceptors, CSRF/token).
+│   │   │   ├── auth.ts        # ...
 │   │   │   └── ...
 │   │   │
 │   │   ├── assets/            # Those files that aren't public.
@@ -151,6 +152,7 @@ my_project/
 │   │
 │   ├── src/
 │   │   ├── api/
+│   │   │   ├── http.ts
 │   │   │   ├── auth.ts
 │   │   │   └── ...
 │   │   │

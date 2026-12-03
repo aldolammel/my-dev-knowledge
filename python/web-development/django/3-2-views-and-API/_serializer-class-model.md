@@ -12,6 +12,7 @@ Serialization is a crucial core layer of [API](/api/_about.md) responsible for c
 
 ---
 ## Serializer basic template:
+### For public data (not confidential data)
 In `/apps/subapp/serializers.py`:
 ```python
 from rest_framework import serializers
@@ -49,9 +50,11 @@ class SomethingSerializer(serializers.ModelSerializer):
     # Reserved space...
 
 ```
+### For private data (sensitive/confidential data)
+Examples: [/python/web-development/django/3-2-views-and-API/serializers-for-confidential-data](/python/web-development/django/3-2-views-and-API/serializers-for-confidential-data.md)
 
 ---
-## Creating fields directly in the serializer class:
+## How to create fields directly in the serializer class:
 When you create a serializer class, you are building up an API endpoint, and, if needed, you can create new fields to extract even more data to complement the API. Below, check the available ways to do that.
  
  Every `serializers.py` file demands:

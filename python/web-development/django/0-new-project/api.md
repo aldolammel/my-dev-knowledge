@@ -19,7 +19,9 @@ If you're creating a project just to build up an API, be sure you will use *Djan
 ## Creating the API
 If you need ideas, check this out: [/api/\_how-to-plan-an-api](/api/_how-to-plan-an-api.md)
 ### 1) Converting the model data to JSON (`/apps/subapp/serializers.py`)
-- [ ] Creating a Serializer-class tied with the Model-class where the data belongs: [/python/web-development/django/3-2-views-and-API/\_serializer-class-model](/python/web-development/django/3-2-views-and-API/_serializer-class-model.md)
+- [ ] Creating a Serializer-class tied with the Model-class where the data belongs. This new serializer would demand extra careful for sensitive/confidential/private data:
+	- No: [/python/web-development/django/3-2-views-and-API/\_serializer-class-model](/python/web-development/django/3-2-views-and-API/_serializer-class-model.md)
+	- Yes: [/python/web-development/django/3-2-views-and-API/serializers-for-confidential-data](/python/web-development/django/3-2-views-and-API/serializers-for-confidential-data.md) 
 ### 2) Creating the endpoint logic (`/apps/subapp/views.py`)
 - [ ] Developing which serialized data must be sent/released externally: [/python/web-development/django/3-2-views-and-API/view-sending-data](/python/web-development/django/3-2-views-and-API/view-sending-data.md)
 ### 3) Declaring the endpoints (`/apps/subapp/urls.py`):
@@ -31,6 +33,14 @@ If you need ideas, check this out: [/api/\_how-to-plan-an-api](/api/_how-to-plan
 
 ---
 
+Done.
+
+---
+## Integrating back-end API with front-end:
+- with Django Template: /xxxxxxxxxxxxxxxx
+- with Vue: [/javascript/web-development/frontend/vue/4-backend-integration/spa-dev-part2-integrating](/javascript/web-development/frontend/vue/4-backend-integration/spa-dev-part2-integrating.md)
+- with React: /xxxxx
+- with Angular: /xxxx
 
 
 

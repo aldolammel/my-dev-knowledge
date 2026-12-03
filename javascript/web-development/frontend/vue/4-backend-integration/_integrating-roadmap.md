@@ -6,7 +6,7 @@
 - [x] Assuming you have finished the initial development stage: [/javascript/web-development/frontend/vue/3-frontend-initial-development/\_initial-roadmap](/javascript/web-development/frontend/vue/3-frontend-initial-development/_initial-roadmap.md)
 
 ---
-## 1) Development integration:
+## 1) Integration development:
 - [ ] Make a decition:
 	- SPA: [/javascript/web-development/frontend/vue/4-backend-integration/spa-dev-part2-integrating](/javascript/web-development/frontend/vue/4-backend-integration/spa-dev-part2-integrating.md)
 	- Or MPA: [/javascript/web-development/frontend/vue/4-backend-integration/mpa-dev-part2-integrating](/javascript/web-development/frontend/vue/4-backend-integration/mpa-dev-part2-integrating.md)

@@ -23,24 +23,19 @@
 
 - [ ] 1A.1) Make sure Pinia is basically integrated: [/javascript/web-development/frontend/vue/component-libraries/pinia/\_integration](/javascript/web-development/frontend/vue/component-libraries/pinia/_integration.md)
 
-- [ ] 1A.2) Use Axios to set the authentication strategy on the front-end, in `/frontend/src/main.js` (or `.ts`):
+- [ ] 1A.2) Use an Axios dedicated instance to set the authentication strategy on the front-end, in `/frontend/src/api/http.ts` (or `.js`):
 ```ts
-// Importing:
 //...
 
-// Declarations:
-//...
-
-// Other configs:
-//...
-// Back-end session + CSRF (cookie-based auth):
-axios.defaults.withCredentials = true;
-axios.defaults.withXSRFToken = true;
-axios.defaults.xsrfCookieName = "csrftoken";
-axios.defaults.xsrfHeaderName = "X-CSRFToken";
-
-// Installing Vue plugins:
-//...
+export const http = axios.create({
+    //...
+    
+	// Authentication strategy - Back-end session + CSRF (cookie-based auth):
+	withCredentials: true,
+	withXSRFToken: true,
+	xsrfCookieName: "csrftoken",
+	xsrfHeaderName: "X-CSRFToken",
+});
 ```
 
 - [ ] 1A.3) Request the *AUTH API CONTRACT* to *Back-end Team* - Which endpoints they got for the user authentication. The example below, you can partially build up looking to the project's [sitemap](/web-development/document-templates/sitemap.md):
@@ -69,7 +64,8 @@ axios.defaults.xsrfHeaderName = "X-CSRFToken";
 | created_at | UserProfile | Date format (ISO 8601 strings in UTC like 2026-11-30T23:13:00Z) | Yes                    |
 | ...        | ...         | ...                                                             | ...                    |
 
-- [ ] 1A.5) (If applicable) Case TypeScript, declare the authentication types in `/frontend/src/types/auth.ts`. Project's documentation like [ERD](/web-development/document-templates/erd.md), [TDD](/web-development/document-templates/tdd.md) maybe help you to identify the fields. E.g. basic situation:
+- [ ] 1A.5) (If applicable) Case TypeScript, declare the authentication types in `/frontend/src/types/auth.ts`. Project's documentation like [ERD](/web-development/document-templates/erd.md), [TDD](/web-development/document-templates/tdd.md) maybe help you to identify the fields.
+E.g. basic case:
 ```ts
 export interface LoginPayload {
   email: string;  // or username: string;
@@ -81,16 +77,12 @@ export interface User {
   email: string;
   username: string;
 }
-
-// something for UserProfile?
-// export interface UserProfile {
-// 	//...
-// }
 ```
+Tips about how to build more type declaration for TypeScript: [/javascript/js-knowledge/ts-knowledge/declaring-types](/javascript/js-knowledge/ts-knowledge/declaring-types.md)
 
 - [ ] 1A.6) API layer in `/frontend/src/api/auth.ts`:
 ```ts
-import axios from "axios";
+import { http } from "@/api/http";  // Dont use `import axios from "axios"` if you're working with a dedicated instance (http.ts) ;)!
 import type { LoginPayload, User } from "@/types/auth";
 
 const BASE = "accounts/api/auth";
@@ -98,20 +90,20 @@ const BASE = "accounts/api/auth";
 export const authApi = {
   // Makes BACK-END set the `csrftoken` cookie (needed before any unsafe request):
   async fetchCsrf(): Promise<void> {
-    await axios.get(`${BASE}/csrf/`);
+    await http.get(`${BASE}/csrf/`);
   },
 
   async login(payload: LoginPayload): Promise<User> {
-    const { data } = await axios.post<User>(`${BASE}/login/`, payload);
+    const { data } = await http.post<User>(`${BASE}/login/`, payload);
     return data;
   },
 
   async logout(): Promise<void> {
-    await axios.post(`${BASE}/logout/`);
+    await http.post(`${BASE}/logout/`);
   },
 
   async me(): Promise<User> {
-    const { data } = await axios.get<User>(`${BASE}/me/`);
+    const { data } = await http.get<User>(`${BASE}/me/`);
     return data;
   },
 };
@@ -215,7 +207,7 @@ await useAuthStore(pinia).init();
 ```
 
 ---
-## 2) Vue components setup:
+## 2) Setting up the components (UI) for login and logout:
 
 - [ ] 2.1) In the SFC where the login form lives, do it (considering the login is composed by `username` + `password` fields):
 ```html
@@ -334,12 +326,12 @@ const { logout } = useLogout();
 </template>
 ```
 
+---
 
-
-
-
-
+Done.
 
 ---
 
-xxxxxxxxxxx
+
+
+
