@@ -44,18 +44,20 @@ If you are not responsible for this, just ignore it. If you see the possibility 
 - Update  *Sitemap text-based* document.
 ### 2.3) Back-end
 1. [x] Build up the main classes from *Django Architecture Design* document:
-	- List of model class templates:  [/python/web-development/django/3-1-models-database/\_model-class-model.py](/python/web-development/django/3-1-models-database/_model-class-model.py)
-		- List of field classes for your classes: [/python/web-development/django/3-1-models-database/field-classes](/python/web-development/django/3-1-models-database/field-classes.md)
-	- List of admin class templates: [/python/web-development/django/4-cms-admin/\_admin-class-model.py](/python/web-development/django/4-cms-admin/_admin-class-model.py)
-2. [x] (If applicable) Create the Accounts' views/APIs for front-end (Vue) use: [/python/web-development/django/3-1-models-database/3-users/for-external-solution](/python/web-development/django/3-1-models-database/3-users/for-external-solution.md)
-3. [x] (If applicable) Multi-step adding detail-view or similar: [/python/web-development/django/4-cms-admin/\_what-kind-of-cms-ux-do-you-need](/python/web-development/django/4-cms-admin/_what-kind-of-cms-ux-do-you-need.md)
-4. [x] Creating validation for every model, admin and form (app-level + db-level): [/python/web-development/django/6-errors-and-validations/1-validation-basic](/python/web-development/django/6-errors-and-validations/1-validation-basic.md)
-5. [ ] (If applicable) Create every content serializer to be used by front-end: [/python/web-development/django/3-2-views-and-API/api](/python/web-development/django/3-2-views-and-API/api.md)
-6. [ ] (If applicable) If not yet, complete the translation roadmap: [/python/web-development/django/8-translate-and-internationalization/1-starting-translation](/python/web-development/django/8-translate-and-internationalization/1-starting-translation.md)
+	- List of *model class* templates:  [/python/web-development/django/3-1-models-database/\_model-class-model.py](/python/web-development/django/3-1-models-database/_model-class-model.py)
+		- List of *field classes* you need: [/python/web-development/django/3-1-models-database/field-classes](/python/web-development/django/3-1-models-database/field-classes.md)
+	- List of *admin class* templates: [/python/web-development/django/4-cms-admin/\_admin-class-model.py](/python/web-development/django/4-cms-admin/_admin-class-model.py)
+2. [x] User management tasks, including auditing for existing models: [/python/web-development/django/3-1-models-database/3-users/\_users-auth-setup](/python/web-development/django/3-1-models-database/3-users/_users-auth-setup.md)
+3. [x] (If applicable) Customizing the user model and its management: [/python/web-development/django/3-1-models-database/3-users/frontend-needs-user-auth](/python/web-development/django/3-1-models-database/3-users/frontend-needs-user-auth.md)
+4. [x] (If applicable) Multi-step adding detail-view or similar: [/python/web-development/django/4-cms-admin/\_what-kind-of-cms-ux-do-you-need](/python/web-development/django/4-cms-admin/_what-kind-of-cms-ux-do-you-need.md)
+5. [x] Creating validation for every model, admin and form (app-level + db-level): [/python/web-development/django/6-errors-and-validations/1-validation-basic](/python/web-development/django/6-errors-and-validations/1-validation-basic.md)
+6. [ ] (If applicable) Create every content serializer to be used by front-end: [/python/web-development/django/3-2-views-and-API/api](/python/web-development/django/3-2-views-and-API/api.md)
+7. [ ] (If applicable) If not yet, complete the translation roadmap: [/python/web-development/django/8-translate-and-internationalization/1-starting-translation](/python/web-development/django/8-translate-and-internationalization/1-starting-translation.md)
 ### 2.4) Front-end
 1. [x] Vue initial development: [/javascript/web-development/frontend/vue/3-frontend-initial-development/\_initial-roadmap](/javascript/web-development/frontend/vue/3-frontend-initial-development/_initial-roadmap.md)
 2. [ ] Integrating with back-end: [/javascript/web-development/frontend/vue/4-backend-integration/\_integrating-roadmap](/javascript/web-development/frontend/vue/4-backend-integration/_integrating-roadmap.md)
 	1. ????????????? [/python/web-development/django/4-cms-admin/2-frontend-integration/with-vue/\_integration-using-pagex](_integration-using-pagex.md)
+3. [ ] Front-end design matters: [/javascript/web-development/frontend/vue/5-frontend-finishing-development/\_design-roadmap](/javascript/web-development/frontend/vue/5-frontend-finishing-development/_design-roadmap.md)
 ### 2.5) Final touches
 1. [ ] Back-end > Security reasons: change the CMS URL!
 2. [ ] Back-end > xxxx

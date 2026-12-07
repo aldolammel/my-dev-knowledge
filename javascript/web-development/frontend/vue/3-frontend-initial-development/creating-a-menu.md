@@ -14,7 +14,7 @@ There's no menu with no links. So in `/frontend/src/router/index.ts` check if yo
 
 ---
 ## 2) Simple nav-menu (minimal)
-In `/frontend/src/components/navigation/MainMenu.vue` (that 'Menu' as suffix before the extension is a convention). Two approaches using [Composition API](/javascript/web-development/frontend/vue/3-frontend-initial-development/component-approaches.md) approach.
+In `/frontend/src/components/navigation/MainMenu.vue` (that 'Menu' as suffix before the extension is a convention). Two architectures using [Composition API](/javascript/web-development/frontend/vue/vue-knowledge/1-authoring-styles.md) approach.
 
 **For SPA:**
 Using [Vue Router](/javascript/web-development/frontend/vue/component-libraries/vue-router/_about.md)(required for SPA) as dependency:

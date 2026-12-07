@@ -42,7 +42,7 @@ Data-flow of a real Vue Pinia usage: [/python/web-development/django/useful-sub-
 Pinia user authentication work-flow: [/javascript/web-development/frontend/vue/3-frontend-initial-development/authentication-workflow](/javascript/web-development/frontend/vue/3-frontend-initial-development/authentication-workflow.md)
 
 ---
-## 1) Which Vue build-tool are you using?
+## 1) Which Vue [build-tool](/concepts-dev/build-tool.md) are you using?
 
 - 1A) Using Vue-CLI.
 - 1B) Using Vite. 

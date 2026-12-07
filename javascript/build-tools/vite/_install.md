@@ -5,7 +5,7 @@
 
 https://vite.dev/
 
-Vite (pronounced "veet", and from the same creator of Vue.js) is a JS build-tool and a front-end development server running over Node.js (engine), and it's used in JS and TypeScript projects. It's used primarily to solve the performance and experience problems that come with traditional build-tools like [Webpack](/javascript/build-tools/webpack/_about.md) when projects grow large. And Vite is [framework-agnostic](/concepts-dev/agnostic.md) so through its plugins, Vite can support Vue, React, Svelte, Solid, for example.
+Vite (pronounced "veet", and from the same creator of Vue.js) is a JS [build-tool](/concepts-dev/build-tool.md) and a front-end development server running over Node.js (engine), and it's used in JS and TypeScript projects. It's used primarily to solve the performance and experience problems that come with traditional build-tools like [Webpack](/javascript/build-tools/webpack/_about.md) when projects grow large. And Vite is [framework-agnostic](/concepts-dev/agnostic.md) so through its plugins, Vite can support Vue, React, Svelte, Solid, for example.
 
 ---
 ## 1) Checking if the project have Vite installed:

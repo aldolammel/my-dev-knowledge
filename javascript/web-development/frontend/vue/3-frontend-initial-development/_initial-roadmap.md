@@ -1,12 +1,12 @@
-#### JavaScript > Front-end > Vue
-# Initial development roadmap
+#### JavaScript > Front-end > Vue > Developing
+# 1/3. Initial development roadmap
 
 ---
 ## Before:
 - [x] Assuming your project already has its `/frontend/` folder structured.
 - [x] Assuming your project has its [sitemap](/web-development/document-templates/sitemap.md) approved.
 - [x] Assuming your project has its art designs or, at least, its wireframes approved.
-- [x] Assuming your project's [TDD](/javascript/document-templates/techical-design-document-tdd.md) defines which component approach you should follow: [/javascript/web-development/frontend/vue/3-frontend-initial-development/component-approaches](/javascript/web-development/frontend/vue/3-frontend-initial-development/component-approaches.md)
+- [x] Assuming your project's [TDD](/javascript/document-templates/techical-design-document-tdd.md) defines which authoring style the components should be developed: [/javascript/web-development/frontend/vue/vue-knowledge/1-authoring-styles](/javascript/web-development/frontend/vue/vue-knowledge/1-authoring-styles.md)
 
 ---
 ## 1) Basic structure, navigation and routing:

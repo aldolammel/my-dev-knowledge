@@ -1,5 +1,5 @@
-#### Python > Django > Authenticated Users > Front-end needs user authentication
-# Using *Django Template* as front-end solution
+#### Python > Django > Authenticated Users
+# Creating the user authentication's endpoints (logic and route) for *Django Templates*
 
 ---
 ## Before:

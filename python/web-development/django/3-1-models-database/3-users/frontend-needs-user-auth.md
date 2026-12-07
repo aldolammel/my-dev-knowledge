@@ -14,8 +14,8 @@ If your project requires a login from a front-end's form, and/or to show *User P
 - [x] This sub-app name (`accounts`) is a convention, so you will see mentions about it everywhere. Create it: [/python/web-development/django/2-creating-and-deleting-apps/creating](/python/web-development/django/2-creating-and-deleting-apps/creating.md)
 
 ---
-## 2) In `/apps/accounts/validators.py`:
-- [x] At first, create it in `validators.py` file:
+## 2) (If applicable) In `/apps/accounts/validators.py`:
+- [x] In case users can be registered through the front-end, create the opt-in validation for `validators.py` file:
 ```python
 from django.core.exceptions import ValidationError
 
@@ -58,6 +58,16 @@ class User(AbstractUser):
 		# verbose_name="Profile Type",
 		# help_text="",
 	)
+	lang_ui = models.ForeignKey(
+		Language,
+		to_field="code",
+		related_name="user",
+		on_delete=models.SET_NULL,
+		null=True,
+		blank=False,
+		verbose_name="Interface Language",
+		help_text="",
+	)
 	# This attribute can be invisible once the reason behind the hood is to make this more flexible, depending the project:
 	accepted_terms = models.BooleanField(
 		default=False,
@@ -66,6 +76,7 @@ class User(AbstractUser):
 		# error_messages in validators.py
 	)
 	# 'username' from the built-in class AbstractUser.
+	# 'password' from the built-in class xxxxx.
 	# 'date_joined' (like a created_at) from the built-in class AbstractUser.
 	# 'last_login' from the built-in class AbstractBaseUser.
 	
@@ -97,24 +108,6 @@ class UserProfile(models.Model):
 		on_delete=models.CASCADE,  # Del the UserProfile if the User is deleted.
 		related_name="profile",
 	)
-	platform = models.ForeignKey(
-		Platform,
-		related_name="user_profile",
-		on_delete=models.SET_NULL,
-		null=True,
-		blank=False,
-		verbose_name="Favorite Platform",
-		help_text="",
-	)
-	lang_writing = models.ForeignKey(
-		Language,
-		related_name="user_profile",
-		on_delete=models.SET_NULL,
-		null=True,
-		blank=False,
-		verbose_name="Favorite Language",
-		help_text="",
-	)
 	bio = models.TextField(
 		max_length=255,
 		default="",
@@ -144,7 +137,7 @@ def create_user_profile(sender, instance, created, raw, **kwargs):
 		if instance.profile_type == 1:
 			models.UserProfile.objects.get_or_create(
 				user=instance,
-				# defaults={"lang_writing": instance.lang_ui},  # If needed...
+				# defaults={},  # If needed, you can populate initial values for fields.
 			)
 		else:
 			# Reserved space in case more profile types available.
@@ -166,13 +159,10 @@ class AccountsConfig(AppConfig):
 ```
 
 ---
-## 6) Defining the User model in Django Core:
-- [x] In `/core/settings.py`, let's define explicitly what sub-app will manage the Django users from now on:
-```python
-# Authentication:
-AUTH_USER_MODEL = 'accounts.User'  # '<subapp_name>.<user_model_class>'
-```
+## 6) Declare globally on Django which sub-app and model class manages user and permissions:
+- [x] 6.1) In `/core/settings.py`, update user model address, pointing it to the new sub-app (`accounts`): [/python/web-development/django/3-1-models-database/3-users/importing-users](/python/web-development/django/3-1-models-database/3-users/importing-users.md)
 
+- [x] 6.2) Still in the same file (`settings.py`), include these vars:
 ```python
 SESSION_COOKIE_AGE = 2419200  # a month
 LOGIN_URL = 'accounts:login'  # It's built-in.
@@ -259,8 +249,6 @@ class UserProfileInline(admin.StackedInline):
     extra = 0
     max_num = 1
     fields = (
-	    "platform",
-		"lang_writing",
 		"bio",
 		"created_at",
 		"updated_at",
@@ -283,12 +271,15 @@ class UserAdmin(DjangoUserAdmin):
     list_display = (
         "username",
         "email",
-        "lang_ui",
+        # "first_name",
+	    # "last_name",
         # "profile_type",
+        "lang_ui",
         "accepted_terms",
         "is_staff",
         "is_active",
-        "date_joined", # or "last_login"
+        "date_joined",
+        # "last_login",
     )
     list_filter = (
 	    *DjangoUserAdmin.list_filter,
@@ -375,18 +366,12 @@ class UserProfileAdmin(admin.ModelAdmin):
 	'''xxxxxxxxxxxxxxxxxxxxxxxx'''
     list_display = (
 	    "user",
-	    # "profile_type",
-	    "platform",
-	    "lang_writing",
+	    # "bio",
 	    "created_at",
 	    "updated_at",
 	)
-    list_filter = (
-		# "profile_type",
-		"platform",
-		"lang_writing",
-	)
-    list_select_related = ("user", "platform", "lang_writing")
+    # list_filter = ()
+    list_select_related = ("user",)  # Once user is a FK in list_display, Django automatically set it as select_related in QS.
     search_fields = (
 	    "user__username",
 	    "user__email",
@@ -394,9 +379,6 @@ class UserProfileAdmin(admin.ModelAdmin):
 	)
     fields = (
 	    "user",
-	    # "profile_type",
-	    "platform",
-	    "lang_writing",
 	    "bio",
 	    "created_at",
 	    "updated_at",
@@ -430,7 +412,7 @@ class UserProfileAdmin(admin.ModelAdmin):
 ```
 
 ---
-## 11) Make a decision:
+## 11) Creating endpoints logic and its routes:
 - [x] Which front-end solution this project demand (it should be declared in the project's [TDD](/python/web-development/django/document-templates/tdd.md)):
 	- 11A) Built-in Django solution (Django Template): [/python/web-development/django/3-1-models-database/3-users/for-django-template](/python/web-development/django/3-1-models-database/3-users/for-django-template.md)
 	- 11B) Or external front-end solution: [/python/web-development/django/3-1-models-database/3-users/for-external-solution](/python/web-development/django/3-1-models-database/3-users/for-external-solution.md)
@@ -442,6 +424,7 @@ class UserProfileAdmin(admin.ModelAdmin):
 Done.
 
 ---
-## Make sure you know how to import a user:
+## Make sure you know how to import a user in back-end:
 [/python/web-development/django/3-1-models-database/3-users/importing-users](/python/web-development/django/3-1-models-database/3-users/importing-users.md)
+
 

@@ -5,7 +5,7 @@ IT NEEDS TO REVIEW, IT'S OLD AND INCOMPLETE
 # Creating the data-flow:
 ### Step 1/4 - State
 Declare the state property and its initial value in `/store/index.ts`:
-E.g., coding with [Composition API](/javascript/web-development/frontend/vue/3-frontend-initial-development/component-approaches.md) approach:
+E.g., coding with [Composition API](/javascript/web-development/frontend/vue/vue-knowledge/1-authoring-styles.md) style:
 ```js
 import { defineStore } from "pinia";
 import { ref } from "vue";

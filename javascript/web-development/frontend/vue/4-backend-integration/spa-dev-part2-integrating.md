@@ -1,14 +1,17 @@
-#### JavaScript > Front-end > Vue
+#### JavaScript > Front-end > Vue > Developing > Integration
 # Integrating back-end and front-end for SPA
 
 ---
 ## Before:
 - This roadmap is part of the integration between back-end and front-end: [/javascript/web-development/frontend/vue/4-backend-integration/\_integrating-roadmap](/javascript/web-development/frontend/vue/4-backend-integration/_integrating-roadmap.md)
 - Assuming the initial development roadmap is completely done: [/javascript/web-development/frontend/vue/3-frontend-initial-development/spa-dev-part1-initial](/javascript/web-development/frontend/vue/3-frontend-initial-development/spa-dev-part1-initial.md)
+- Don't be concern about art design matters. Your focus here should be the front-end structure and logics.
 
 ---
 ## 1) (If applicable) Authentication integration:
-- [x] Integration based on the project strategy: [/javascript/web-development/frontend/vue/4-backend-integration/authentication](/javascript/web-development/frontend/vue/4-backend-integration/authentication.md)
+- [x] 1.1) Integration based on the project strategy: [/javascript/web-development/frontend/vue/4-backend-integration/authentication](/javascript/web-development/frontend/vue/4-backend-integration/authentication.md)
+
+- [ ] 1.2) (If applicable) Integration of the registration form on front-end: [/javascript/web-development/frontend/vue/4-backend-integration/registration-form-integration](/javascript/web-development/frontend/vue/4-backend-integration/registration-form-integration.md)
 
 ---
 ## x) (If applicable) Feature integration:
@@ -19,11 +22,10 @@ E.g.:
 ```ts
 // e.g. /profile.ts:
 export interface ProfileData {
-	lang_writing: string;
-	country: string;
+	//country: string;
 	bio: string;
-	avatar: string | null;
-	url: string;
+	//avatar: string | null;
+	//url: string;
 	created_at: string;
 }
 
@@ -38,15 +40,20 @@ E.g.:
 ```ts
 import { http } from "@/api/http";
 import type { PublicProfile } from "@/types/profile";
+import { FEATURENAME_API_BASE_PATH } from "@/consts";
 
 export const usersApi = {
     async profile(username: string): Promise<PublicProfile> {
-        const { data } = await http.get<PublicProfile>(`api/users/${encodeURIComponent(username)}/`);
+        const { data } = await http.get<PublicProfile>(`${FEATURENAME_API_BASE_PATH}users/${encodeURIComponent(username)}/`);
         return data;
     },
 };
 ```
-- [ ] xxxxxxxxxxxxxx
+- [ ] Develop dynamically each component that composed this feature. You should basically use:
+	- [Props](/javascript/web-development/frontend/vue/vue-knowledge/5.1-props.md)
+	- [Emits](/javascript/web-development/frontend/vue/vue-knowledge/5.2-emits.md)
+	- xxxx
+	- xxxx
 - [ ] xxxxxxxx
 - [ ] xxxxxxxxxx
 

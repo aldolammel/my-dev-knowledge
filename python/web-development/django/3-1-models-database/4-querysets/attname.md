@@ -13,7 +13,7 @@ class Component(...):
 Django creates 2 things on the model that's using the *Foreign-Key* (FK):
 
 - It creates a column/attribute called `plane` that returns the related object (`Plane`) - this is the "descriptor" that you already created to call the FK.
-- And also it creates a column/attribute called `plane_id` stores only the integer (or `None`). 
+- And also it creates a column/attribute called `plane_id` that stores only the integer (or `None`). 
 
 When you need the FK `id` the current instance is using, you SHOULDN'T create a query for this. E.g. of a useless query:
 ```python

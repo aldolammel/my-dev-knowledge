@@ -15,6 +15,8 @@ FRONT_URL1="http://localhost:5173"  # (case using Vue, for example)
 
 In `/core/utils.py`:
 ```python
+# About this file: only funcs, with no db-access, stateless, agnostic!
+
 from django.conf import settings
 
 from apps.<a_subapp>.consts import PATH_API_SOMETHING_A

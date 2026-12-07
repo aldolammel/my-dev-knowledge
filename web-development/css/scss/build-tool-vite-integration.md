@@ -3,7 +3,7 @@
 
 --- 
 ## Before:
-- Assuming you are using Vite as build-tool in the project: [/javascript/build-tools/vite/\_install](/javascript/build-tools/vite/_install.md)
+- Assuming you are using Vite as [build-tool](/concepts-dev/build-tool.md) in the project: [/javascript/build-tools/vite/\_install](/javascript/build-tools/vite/_install.md)
 
 ---
 ## 1) Enable the use of global variables through SCSS/SASS files:

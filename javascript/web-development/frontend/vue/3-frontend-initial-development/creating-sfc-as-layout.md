@@ -12,7 +12,7 @@ Layouts can be used by SPA and MPA architectures.
 
 ---
 ## Simple layout (minimal):
-Using [Composition API](/javascript/web-development/frontend/vue/3-frontend-initial-development/component-approaches.md) approach.
+Using [Composition API](/javascript/web-development/frontend/vue/vue-knowledge/1-authoring-styles.md) style.
 
 **For SPA:**
 ```html

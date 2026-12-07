@@ -7,7 +7,7 @@
 
 ---
 ## App architecture:
-For every Vue project, it's crucial define which app architecture you will follow once it impacts the development needs: [/javascript/web-development/frontend/vue/vue-knowledge/vue-application-architecture](/javascript/web-development/frontend/vue/vue-knowledge/vue-application-architecture.md)
+For every Vue project, it's crucial define which *Application Architecture* you will follow once it impacts the development needs: [/javascript/web-development/frontend/vue/vue-knowledge/vue-application-architecture](/javascript/web-development/frontend/vue/vue-knowledge/vue-application-architecture.md)
 
 ---
 ## Two main Vue cores:
@@ -28,43 +28,36 @@ E.g.
 {{ my_template_var }}
 ```
 
+DECLARATIVE RENDERING: FOR DYNAMIC ATTRIBUTES
+If you need to use a Directive (more about it, next) in a HTML attribute, you cannot use *Declarative Rendering* `{{ }}` but `:` as suffix of the attribute name. Like this example:
 
->> DECLARATIVE RENDERING: FOR DYNAMIC ATTRIBUTES
-If you need to use a Directive (more about it, next) in a HTML attribute, you cannot use
-Declarative Rendering {{ }} but ":" as suffix of the attribute name. Like this example:
-
->> context:
-You're using a for-loop that wanna call an image from db. Each product has an 'image' attribute with the string value:
-"/img/<nameImage.fileType>"
-```
-
+context:
+You're using a for-loop that wanna call an image from db. Each product has an 'image' attribute with the string value: `/img/<nameImage.fileType>`
+```html
 <div v-for="p in products">
 	<img src="/img/anyimage.gif">
 </div>
 ```
 		
->> from this:
-```
+from this:
+```html
 <img src="/img/anyimage.gif">
 ```
 		
->> to this:
-
-			wrong:
-```
+to this:
+wrong:
+```html
 <img src={{ p.image }}>
 <img src="{{ p.image }}">
 ```
 
-right (using v-bind abbreviation ":" before html-tag's attribute):
-```
+right (using `v-bind` abbreviation `:` before html-tag's attribute):
+```html
 <img :src="p.image">
 ```
 
-
->> CONDITIONAL DECLARATIVE RENDERING
-
-```
+CONDITIONAL DECLARATIVE RENDERING
+```html
 {{ book.isReady ? "I'm ready" : 'NOT READY YET' }}
 ```
 
@@ -73,7 +66,7 @@ right (using v-bind abbreviation ":" before html-tag's attribute):
 What is it: [/concepts-dev/sfc](/concepts-dev/sfc.md)
 
 E.g.:
-```vue
+```html
 <script setup>
 import { ref } from 'vue'
 const greeting = ref('Hello World!')
@@ -90,7 +83,7 @@ const greeting = ref('Hello World!')
 }
 </style>
 ```
-Convention layers orders in a `.vue` file based on the used code approach: [/javascript/web-development/frontend/vue/3-frontend-initial-development/component-approaches](/javascript/web-development/frontend/vue/3-frontend-initial-development/component-approaches.md)
+Convention layers orders in a `.vue` file based on the *authoring style* adopted for the project: [/javascript/web-development/frontend/vue/vue-knowledge/1-authoring-styles](/javascript/web-development/frontend/vue/vue-knowledge/1-authoring-styles.md)
 
 ---
 ## Vue folder structure:

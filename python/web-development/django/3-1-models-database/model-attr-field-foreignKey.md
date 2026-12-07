@@ -66,6 +66,17 @@ class User(models.Model):
 In case you need a self-referential relationship instead: [/python/web-development/django/3-1-models-database/relation-self-referential](/python/web-development/django/3-1-models-database/relation-self-referential.md)
 
 ---
+## Making a ForeignKey return another unique attribute instead of its `id`:
+```python
+interface_language = models.ForeignKey(
+	Language,
+	to_field="code"  # <-----------
+	#...
+)
+```
+About it: [/python/web-development/django/3-1-models-database/arg-to_field](/python/web-development/django/3-1-models-database/arg-to_field.md)
+
+---
 ## Getting data from other model classes through ForeignKey:
 Let's say we have a `House` object that we should fill its `full_address` by our own but, in case we leave it empty, the Python must fill that with the `Street` name. Once the street is a Foreign Key, all we need to do is to use the benefit the data already exists. And how both classes has a directly relationship (because the FK), we definitely  DONT need QuerySet in here.
 ```python

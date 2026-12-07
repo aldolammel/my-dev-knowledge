@@ -1,5 +1,5 @@
-#### Python > Django > Authenticated Users > Front-end needs user authentication
-# Using external front-end solution
+#### Python > Django > Authenticated Users
+# Creating the user authentication's endpoints (logic and route) for external front-end
 
 ---
 ## Before:
@@ -8,6 +8,7 @@
 
 ---
 ## 1) Create the basic APIs (Views) to be used by front-end:
+All of them are action views, no CRUD needed. In `/apps/subapp/views.py`:
 ```python
 import json
 from django.contrib.auth import authenticate, login, logout
@@ -75,23 +76,22 @@ class MeView(View):
 ```
 
 ---
-## 2) Expose to the Django Core the endpoints to be used by front-end:
-In `/apps/accounts/urls.py`:
+## 2) Expose endpoints to the Django Core:
+In `/apps/accounts/urls_api.py`:
 ```python
-from django.urls import path
-from . import views
+#...
 
-app_name = "accounts" 
-
-# SUB-APP ENDPOINTS DECLARATION:
-
+# SUB-APP REST-API ACTION-ORIENTED ENDPOINTS:
+#...
 urlpatterns = [
-	path("api/auth/csrf/", views.CsrfView.as_view(), name="csrf"),
-	path("api/auth/login/", views.LoginView.as_view(), name="login"),
-	path("api/auth/logout/", views.LogoutView.as_view(), name="logout"),
-	path("api/auth/me/", views.MeView.as_view(), name="me"),
+	path("auth/csrf/", views.CsrfView.as_view(), name="csrf"),
+	path("auth/login/", views.LoginView.as_view(), name="login"),
+	path("auth/logout/", views.LogoutView.as_view(), name="logout"),
+	path("auth/me/", views.MeView.as_view(), name="me"),
+	#...
 ]
 ```
+Each route path is considering the *Accounts* sub-app has its path in `/core/urls.py` as something like `api/accounts/`.
 
 Done. 
 

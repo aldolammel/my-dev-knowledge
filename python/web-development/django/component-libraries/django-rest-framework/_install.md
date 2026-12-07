@@ -1,5 +1,5 @@
 #### Python > Django > Components & Libraries
-# Django-Rest-Framework (DRF)
+# Django-REST-Framework (DRF)
 
 ---
 

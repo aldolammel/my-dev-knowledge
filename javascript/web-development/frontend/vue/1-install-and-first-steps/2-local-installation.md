@@ -10,7 +10,7 @@
 3. [x] Assuming you already decided which Vue project approach you wanna build up: [/javascript/web-development/frontend/vue/vue-knowledge/vue-application-architecture](/javascript/web-development/frontend/vue/vue-knowledge/vue-application-architecture.md)
 
 ---
-## 1) Choosing the build-tool to use:
+## 1) Choosing the [build-tool](/concepts-dev/build-tool.md) to use:
 - [x] **Make a decision:**
 	- 1A) Using Vite to install Vue.
 		- Vite is the new standard for Vue 3, faster Command Line Interface, created by Vue team.

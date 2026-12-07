@@ -34,7 +34,7 @@ export const http = axios.create({
 });
 ```
 
-So where you need the Axios config, just call `import { http } from '@/api/http'` instead of the global config (`import axios from 'axios'`).
+So where you need the Axios config, probably you can call `import { http } from '@/api/http'` instead of the global config (`import axios from 'axios'`) but not everywhere.
 
 ---
 ## 2) (If applicable) Authentication strategy:

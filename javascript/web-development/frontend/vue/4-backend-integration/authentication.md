@@ -1,4 +1,4 @@
-#### JavaScript > Front-end > Vue > Integrating back-end and front-end
+#### JavaScript > Front-end > Vue > Developing > Integration
 # Authentication
 
 ---
@@ -58,10 +58,10 @@ export const http = axios.create({
 
 | Field      | Class       | What type front-end must deal with                              | Visible to other users |
 | ---------- | ----------- | --------------------------------------------------------------- | ---------------------- |
-| username   | User        | string                                                          | Yes                    |
-| email      | User        | string                                                          | No                     |
-| avatar     | UserProfile | Absolute URL or relative path, and whether it can be null?      | Yes                    |
-| created_at | UserProfile | Date format (ISO 8601 strings in UTC like 2026-11-30T23:13:00Z) | Yes                    |
+| username   | User        | string                                                          | Yes?                   |
+| email      | User        | string                                                          | No?                    |
+| avatar     | UserProfile | Absolute URL or relative path, and whether it can be null?      | Yes?                   |
+| created_at | UserProfile | Date format (ISO 8601 strings in UTC like 2026-11-30T23:13:00Z) | Yes?                   |
 | ...        | ...         | ...                                                             | ...                    |
 
 - [ ] 1A.5) (If applicable) Case TypeScript, declare the authentication types in `/frontend/src/types/auth.ts`. Project's documentation like [ERD](/web-development/document-templates/erd.md), [TDD](/web-development/document-templates/tdd.md) maybe help you to identify the fields.
@@ -78,38 +78,44 @@ export interface User {
   username: string;
 }
 ```
-Tips about how to build more type declaration for TypeScript: [/javascript/js-knowledge/ts-knowledge/declaring-types](/javascript/js-knowledge/ts-knowledge/declaring-types.md)
+How to build more type declarations for TypeScript: [/javascript/js-knowledge/ts-knowledge/declaring-types](/javascript/js-knowledge/ts-knowledge/declaring-types.md)
 
-- [ ] 1A.6) API layer in `/frontend/src/api/auth.ts`:
+- [ ] 1A.6) Add a new constant in `/frontend/src/consts.ts` (or `.js`):
 ```ts
+export const ACCOUNTS_API_BASE_PATH = "api/accounts/";
+```
+
+- [ ] 1A.7) API layer in `/frontend/src/api/auth.ts`:
+```ts
+// API layer encapsulation: Centralizes authentication endpoint paths and TypeScript request/response types (LoginPayload, User) so Pinia stores or components don't hardcode URLs or raw HTTP calls.
+
 import { http } from "@/api/http";  // Dont use `import axios from "axios"` if you're working with a dedicated instance (http.ts) ;)!
 import type { LoginPayload, User } from "@/types/auth";
-
-const BASE = "accounts/api/auth";
+import { ACCOUNTS_API_BASE_PATH } from "@/consts";
 
 export const authApi = {
   // Makes BACK-END set the `csrftoken` cookie (needed before any unsafe request):
   async fetchCsrf(): Promise<void> {
-    await http.get(`${BASE}/csrf/`);
+    await http.get(`${ACCOUNTS_API_BASE_PATH}auth/csrf/`);
   },
 
   async login(payload: LoginPayload): Promise<User> {
-    const { data } = await http.post<User>(`${BASE}/login/`, payload);
+    const { data } = await http.post<User>(`${ACCOUNTS_API_BASE_PATH}auth/login/`, payload);
     return data;
   },
 
   async logout(): Promise<void> {
-    await http.post(`${BASE}/logout/`);
+    await http.post(`${ACCOUNTS_API_BASE_PATH}auth/logout/`);
   },
 
   async me(): Promise<User> {
-    const { data } = await http.get<User>(`${BASE}/me/`);
+    const { data } = await http.get<User>(`${ACCOUNTS_API_BASE_PATH}auth/me/`);
     return data;
   },
 };
 ```
 
-- [ ] 1A.7) Setup store, and using Pinia benefits as project's states manager, do it in `/frontend/src/stores/auth.ts`:
+- [ ] 1A.8) Setup store, and using Pinia benefits as project's states manager, do it in `/frontend/src/stores/auth.ts`:
 ```ts
 import { computed, ref } from "vue";
 import { defineStore } from "pinia";
@@ -167,7 +173,7 @@ export const useAuthStore = defineStore("auth", () => {
 });
 ```
 
-- [ ] 1A.8) Creating the `useAuth` composable , in `/frontend/src/composables/useAuth.ts`:
+- [ ] 1A.9) Creating the `useAuth` composable , in `/frontend/src/composables/useAuth.ts`:
 ```ts
 import { storeToRefs } from "pinia";
 import { useAuthStore } from "@/stores/auth";
@@ -181,9 +187,9 @@ export function useAuth() {
 }
 ```
 
-- [ ] 1A.9) (If applicable) Case you used the [authentication simulation solution](/javascript/web-development/frontend/vue/3-frontend-initial-development/authentication-simulator.md) before, make sure you delete the environment var called `VITE_LOCAL_FAKE_USER_LOGGED` (or similar) in `/frontend/.env` (or similar).
+- [ ] 1A.10) (If applicable) Case you used the [authentication simulation solution](/javascript/web-development/frontend/vue/3-frontend-initial-development/authentication-simulator.md) before, make sure you delete the environment var called `VITE_LOCAL_FAKE_USER_LOGGED` (or similar) in `/frontend/.env` (or similar).
 
-- [ ] 1A.10) Configuring Pinia to deal with sessions, in `/frontend/src/main.ts` (or `.js`):
+- [ ] 1A.11) Configuring Pinia to deal with sessions, in `/frontend/src/main.ts` (or `.js`):
 ```js
 // Importing:
 // ...
@@ -331,6 +337,10 @@ const { logout } = useLogout();
 Done.
 
 ---
+## Printing the username:
+[/javascript/web-development/frontend/vue/4-backend-integration/printing-username](/javascript/web-development/frontend/vue/4-backend-integration/printing-username.md)
+
+
 
 
 

@@ -17,7 +17,7 @@ Sub-folders logic:
 
 ---
 ## 2) Simple view (minimal):
-Using [Composition API](/javascript/web-development/frontend/vue/3-frontend-initial-development/component-approaches.md) approach:
+Using [Composition API](/javascript/web-development/frontend/vue/vue-knowledge/1-authoring-styles.md) style:
 ```html
 <script setup lang="ts">
 // Components:

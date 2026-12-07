@@ -23,7 +23,7 @@ After installing, you can write CSS like through any [SFC](/concepts-dev/sfc.md)
 [/web-development/frontend/css/scss/\_installing-scss-compiler](/web-development/css/scss/_installing-scss-compiler.md)
 
 ---
-## 2) Integrate it to the project's build-tool:
+## 2) Integrate it to the project's [build-tool](/concepts-dev/build-tool.md):
 - For Vite: [/web-development/css/scss/build-tool-vite-integration](/web-development/css/scss/build-tool-vite-integration.md)
 - For Vue-CLI: /xxxxx
 - For Nuxt: /xxxx

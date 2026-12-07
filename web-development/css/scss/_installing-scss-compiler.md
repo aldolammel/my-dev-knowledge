@@ -30,7 +30,7 @@ npm install-scripts approve @parcel/watcher
 	- For Angular project: /xxxx
 
 ---
-## 4) Integration with your JS build-tool:
+## 4) Integration with your JS [build-tool](/concepts-dev/build-tool.md):
 - [ ] Make a choice:
 	- For Vite: [/web-development/css/scss/build-tool-vite-integration](/web-development/css/scss/build-tool-vite-integration.md)
 	- For Vue-CLI: /xxxx

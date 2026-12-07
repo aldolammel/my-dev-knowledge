@@ -52,6 +52,11 @@ File:
 ```bash
 mv <current_filename.ext> <new_filename.ext>
 ```
+Renaming a file that lives in another folder of the system (e.g., renaming a repository):
+```bash
+sudo mv /etc/apt/sources.list.d/brave-browser.list.disabled \
+        /etc/apt/sources.list.d/brave-browser.list
+```
 
 ---
 ## Delete:

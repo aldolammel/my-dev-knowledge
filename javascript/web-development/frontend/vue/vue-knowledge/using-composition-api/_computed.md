@@ -1,22 +1,16 @@
+#### JavaScript > Front-end > Vue > Composition API approach
+# Computed Properties in Composition API
 
-COMPOSITION API: COMPUTED PROPERTIES
+---
+## Before:
+- What is Computed Properties: [/javascript/web-development/frontend/vue/vue-knowledge/4-computed-vs-methods](/javascript/web-development/frontend/vue/vue-knowledge/4-computed-vs-methods.md)
 
-    They are functions that return a value based on other reactive data. They're defined in the
-    computed section of a Vue component and are accessed like regular data properties in
-    the template.
-        
-    They are part of Vue's reactivity system and are available in every Vue component by default.
+---
 
-    Methods VS Computed:
-        /javascript/web-development/frontend/Vue/vue-knowledge/4-computed-vs-methods.txt
+E.g. in a vue component file:
 
-    
-    E.g. in a vue component file:
-
-RECOMMENDED APPROACH!
-    Composition-API (being coded with syntactic sugar, SMARTHER 'coz it's much more direct
-    and flexible):
-
+## Composition API using *Syntactic Sugar* style (recommended):
+That's a smarter code style because it's much more direct and flexible.
 ```html
 <script setup>
 import { ref, computed } from "vue";
@@ -28,11 +22,10 @@ function increment() {
   count.value++;
 }
 </script>
-
-<!--
-    Composition-API (using Options-API structure, but with setup() that replace all options
-    sections (data, computed, methods, lifecycle hooks, etc), making to be need the ref() usage:
--->
+```
+### Other style
+Similar what you do in *Options API*, but with `setup()` that replace all options sections (data, computed, methods, lifecycle hooks, etc), making to be need the `ref()` usage:
+```html
 <script>
 import { ref, computed } from "vue";
 
@@ -57,3 +50,8 @@ export default {
 
 >> Using Computed Properties to acess VueX store:
         /javascript/web-development/frontend/Vue/3-component-libraries/vuex/computed-properties.txt
+
+
+## Examples:
+Composition API: Computed: [/javascript/web-development/frontend/vue/vue-knowledge/using-composition-api/\_computed](/javascript/web-development/frontend/vue/vue-knowledge/using-composition-api/_computed.md)
+

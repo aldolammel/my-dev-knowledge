@@ -4,7 +4,7 @@
 ---
 
 ==IMPORTANT ABOUT CSS==: 
-If you are using Vite as built-tool, it will manage the `.scss` files compilation as well as other files compilation. So try do NOT customize compilation paths, like to force the `.css` files in `/public/` folder! More about compilation time: [/javascript/web-development/frontend/vue/vue-knowledge/90-go-live-compilation](/javascript/web-development/frontend/vue/vue-knowledge/90-go-live-compilation.md)
+If you are using Vite as [build-tool](/concepts-dev/build-tool.md), it will manage the `.scss` files compilation as well as other files compilation. So try do NOT customize compilation paths, like to force the `.css` files in `/public/` folder! More about compilation time: [/javascript/web-development/frontend/vue/vue-knowledge/90-go-live-compilation](/javascript/web-development/frontend/vue/vue-knowledge/90-go-live-compilation.md)
 
 ---
 
@@ -125,6 +125,7 @@ my_project/
 │   │   │       └── ...
 │   │   │
 │   │   ├── App.vue           # Root component: just <RouterView />.  <---------------
+│   │   ├── consts.ts         # Global constant variables.
 │   │   └── main.ts           # Single Vue app init (Pinia, router, i18n).
 │   │
 │   ├── .env                  # Exclusive front-end environment variables. 
@@ -235,9 +236,11 @@ my_project/
 │   │   ├── types/
 │   │   │   └── ...
 │   │   │
-│   │   └── utils/
-│   │       ├── env.ts
-│   │       └── ...
+│   │   ├── utils/
+│   │   │   ├── env.ts
+│   │   │   └── ...
+│   │   │
+│   │   └── consts.ts
 │   │
 │   ├── index.html                   # One HTML entry per page.
 │   ├── login.html                   # If using Vite, vite.config.ts > build.rollupOptions.input.
@@ -264,7 +267,7 @@ my_project/
 Every Single-File-Component (SFC) is divided by 3 layers:
 1) **`<script>`**
 	- There are 2-ways to code components: using *Options API* or *Component API*, but both use JavaScript (TypeScript is optional) to be written:
-		- [/javascript/web-development/frontend/vue/3-frontend-initial-development/component-approaches](/javascript/web-development/frontend/vue/3-frontend-initial-development/component-approaches.md)
+		- [/javascript/web-development/frontend/vue/vue-knowledge/1-authoring-styles](/javascript/web-development/frontend/vue/vue-knowledge/1-authoring-styles.md)
 2) **`<template>`**
 	- Templates tag is basically pure HTML, and each template can be fragmented in infinite other small pieces, using Vue Component structure associated with Vue Slots:
 		- [/javascript/web-development/frontend/vue/vue-knowledge/5-components](/javascript/web-development/frontend/vue/vue-knowledge/5-components.md)

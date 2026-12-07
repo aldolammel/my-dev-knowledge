@@ -3,14 +3,13 @@
 
 ---
 
-    >> On terminal, go to the vue-project-folder;
+>> On terminal, go to the vue-project-folder;
 
-    >> Once there, check the package.json exists;
+>> Once there, check the package.json exists;
 
-    >> Do you agree with the current build-tool used in the project?
+>> Do you agree with the current build-tool used in the project?
 
-        >> What is build-tool?
-            .../vue/1-build-tools.txt
+What is build-tool: [/concepts-dev/build-tool](/concepts-dev/build-tool.md)
 
         >> If you don't agree:
             # Use your favorite build-tool and install all dependencies manually.

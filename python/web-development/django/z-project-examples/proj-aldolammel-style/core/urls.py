@@ -7,22 +7,16 @@ from django.urls import path, include
 # CORE ENDPOINTS DECLARATION:
 urlpatterns = [
     path('admin/', admin.site.urls),  # http://localhost:8000/admin/
+    # path("cms/", RedirectView.as_view(url="/admin/")),
     # APPLICATION:
+    # path("accounts/", include("apps.accounts.urls")),
     path('subappname/', include('apps.subappname.urls')),
     # OTHERS:
-    # Remember to check the /urls_api.py!
-    # path("", include("core.urls_api")),
+    # Reserved space...
 ]
 
-# DJANGO > ONLY WHEN DEBUG TRUE:
-# Reserved space...
-
-# THIRD-PARTY:
-# urlpatterns += [
-#     Reserved space...
-# ]
-
-# FRONTEND:
-# urlpatterns += [
-#     Reserved space...
-# ]
+# CORE REST-API ENDPOINTS:
+# Not language-prefixed!
+urlpatterns += [
+    #path("api/accounts/", include("apps.accounts.urls_api")),
+]

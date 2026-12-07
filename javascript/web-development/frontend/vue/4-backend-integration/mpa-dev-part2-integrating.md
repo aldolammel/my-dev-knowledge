@@ -1,4 +1,4 @@
-#### JavaScript > Front-end > Vue
+#### JavaScript > Front-end > Vue > Developing > Integration
 # Integrating back-end and front-end for MPA
 
 ---

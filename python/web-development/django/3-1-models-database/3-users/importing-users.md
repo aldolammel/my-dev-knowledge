@@ -22,13 +22,14 @@ In case you want to connect all authenticated users to another model:
 ## 1) Define the `AUTH_USER_MODEL` var in Django core:
 Explicit define who is the `AUTH_USER_MODEL` for the app through the core `settings.py` file.
 
-For projects that's not using accounts or other user management customization:
+For projects that's not using `accounts` or other user management customization:
 ```python
 # Authentication
 AUTH_USER_MODEL = 'auth.User'  # Addressing the Django default solution.
 ```
+If you will implement the `accounts` sub-app later, don't worry, later you can easily come here again and point the `AUTH_USER_MODEL` to the right model.
 
-For projects that is using accounts sub-app (or similar) to manage its users:
+For projects that is using `accounts` sub-app (or similar) to manage its users:
 ```python
 # Authentication
 AUTH_USER_MODEL = 'accounts.User'  # '<subapp_name>.<user_model_class>'
