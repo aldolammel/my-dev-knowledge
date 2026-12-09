@@ -4,14 +4,22 @@
 ---
 ## Before:
 Both methods access Django's user model, but there's an important architectural difference:
-- When you `import User`, you're importing the Django default model that has no potential project customizations within.
+
+When you `import User`, you're importing the Django default model that has no potential project customizations within.
 ```python
 from django.contrib.auth.models import User  # NOT recommended!
 ```
-- When you `import get_user_model`, you dynamically retrieve whatever user model is configured in the core settings, much more future-proof.
+
+When you `import get_user_model`, you dynamically retrieve whatever user model is configured in the Core Settings, much more future-proof:
 ```python
 from django.contrib.auth import get_user_model  # RECOMMEDED!
-User = get_user_model()
+from . import models
+
+User = get_user_model()  # This is looking for the User class through the /core/settings.py ;)
+
+# E.g. creating a var with the User model:
+model = models.User  # BAD!
+model = User         # RIGHT!
 ```
 
 ---
@@ -20,7 +28,7 @@ In case you want to connect all authenticated users to another model:
 
 ---
 ## 1) Define the `AUTH_USER_MODEL` var in Django core:
-Explicit define who is the `AUTH_USER_MODEL` for the app through the core `settings.py` file.
+Explicit define who is the `AUTH_USER_MODEL` for the app through the  `/core/settings.py` file.
 
 For projects that's not using `accounts` or other user management customization:
 ```python

@@ -15,7 +15,7 @@ You can do it in the `/frontend/src/App.vue` or in a layout like `/frontend/src/
 // Creating a reactive, read-only value derived from other reactive data, and Vue auto-updates it when its dependencies change:
 import { computed } from "vue";
 // Imports useAuthStore() func where the back-end authenticates the user, and Pinia holds the user info to the front-end:
-import { useAuthStore } from "@/stores/auth";
+import { useAuthStore } from "@/stores/accounts";
 // Declaring the auth instance:
 const auth = useAuthStore();
 

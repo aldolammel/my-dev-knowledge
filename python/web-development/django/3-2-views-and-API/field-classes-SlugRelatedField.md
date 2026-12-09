@@ -14,8 +14,18 @@ In `/apps/subapp/serializers.py`:
 class BookSerializer(...):
 	author = serializers.SlugRelatedField(
 		slug_field="slug",
+		# Define the filter...
 		queryset=models.Author.objects.all(),
+		# Or set it:
+		read_only=True,  # Don't use this if the data is NOT one-way. 
 	)
+```
+Another example:
+```python
+lang_ui = serializers.SlugRelatedField(
+	slug_field="code",
+	queryset=Language.objects.filter(supported_ui=True),
+)
 ```
 
 ---

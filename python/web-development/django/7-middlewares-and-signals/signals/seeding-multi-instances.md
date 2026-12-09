@@ -4,44 +4,88 @@
 
 ---
 ## Before:
-
 1. You must have your model classes done: [/python/web-development/django/3-1-models-database/\_model-class-model.py](/python/web-development/django/3-1-models-database/_model-class-model.py)
 
 ---
 ## 1) Create the function where you are creating those instances you need:
+In `/apps/subapp/consts.py`:
+```python
+#...
 
-In `subapp_name/signals.py` (if it doesn't exist yet, create it):
-```
-INSTANCES_TO_AUTO_ADD = {
-    "MyModelNameOne": {"name": "Link Int Page", "slug": "link_int_page", "css_class": ""},
-    "MyModelNameTwo": {"name": "Link Int Cat",  "slug": "link_int_cat",  "css_class": ""},
-    "MyModelNameThree": {"name": "Link Int Tag",  "slug": "link_int_tag",  "css_class": ""},
+# OTHERS
+DIC_INITIAL_SEED_DATA = {
+	"fruits": (
+		{
+			"name": "Orange",
+			"domain": "https://www.orange.com/",
+			"is_active": True,
+		},
+		{
+			"name": "Bannana",
+			"domain": "https://www.banana.com/",
+			"is_active": False,
+		},
+		{
+			"name": "Limon",
+			"domain": "https://limon.com/",
+			"is_active": True,
+		},
+	),
+	"languages": (
+		{"name": "English", "code": "en", "supported_ui": True},
+		{"name": "Portuguese", "code": "pt", "supported_ui": False},
+		{"name": "French", "code": "fr", "supported_ui": False},
+		{"name": "German", "code": "de", "supported_ui": False},
+		{"name": "Italian", "code": "it", "supported_ui": False},
+		{"name": "Spanish", "code": "es", "supported_ui": False},
+	),
 }
+```
+In `/apps/subapp/signals.py` (if it doesn't exist yet, create it):
+```python
+from typing import cast
+from django.db.models.signals import post_migrate
+from django.dispatch import receiver
+from . import consts, models
 
-
-def your_fuction_name_to_create_instances(sender, **kwargs):
-	"""Function to auto-seed MY_SUB_APP with xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx."""
-    for model_name, defaults in INSTANCES_TO_AUTO_ADD.items():
-        model = sender.get_model(model_name)
-        model.objects.get_or_create(slug=defaults["slug"], defaults=defaults)
+@receiver(post_migrate)
+def seed_initial_platform_data(sender, **kwargs):
+	"""Create baseline fruits and language records for new installations."""
+	if sender.name != "apps.fruits":
+		return
+	
+	for fruits_data in consts.DIC_INITIAL_SEED_DATA["fruits"]:
+		models.Fruits.objects.get_or_create(
+			name=fruits_data["name"],
+			defaults={
+				"domain": cast(str, fruits_data["domain"]),
+				"is_active": cast(bool, fruits_data["is_active"]),
+			},
+		)
+	
+	for language_data in consts.DIC_INITIAL_SEED_DATA["languages"]:
+		models.Language.objects.get_or_create(
+			code=language_data["code"],
+			defaults={
+				"name": cast(str, language_data["name"]),
+				"supported_ui": cast(bool, language_data["supported_ui"]),
+			},
+		)
 ```
 
 ---
-## 2) Connect a receiver to `post_migrate`:
-
+## 2) Connect the signals to the `apps.py`:
 In `subapp_name/apps.py`:
-```
+```python
 from django.apps import AppConfig
-from django.db.models.signals import post_migrate
 
 
 class YourSubappConfig(AppConfig):
-    default_auto_field = "django.db.models.BigAutoField"
+    #...
     name = "apps.your_subapp"
 
     def ready(self):
         from . import signals
-        post_migrate.connect(signals.your_fuction_name_to_create_instances, sender=self)
 ```
 
 ---
@@ -54,7 +98,6 @@ class YourSubappConfig(AppConfig):
 
 ---
 ## 5) Done!
-
 Now, every time the `migrate` command is run, Django will execute that function, making sure those instances exist!
 
 ---

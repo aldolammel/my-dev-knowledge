@@ -69,7 +69,7 @@ my_project/
 │   │   │   └── ...
 │   │   │
 │   │   ├── composables/              # Reusable functions for Composition API.
-│   │   │   ├── useAuth.ts            # Reads /stores/auth.ts and exposes auth status and permission helpers to the front-end.
+│   │   │   ├── useAuth.ts            # Reads /stores/accounts.ts and exposes auth status and permission helpers to the front-end.
 │   │   │   ├── useErrorHandler.ts
 │   │   │   └── ...
 │   │   │
@@ -102,6 +102,7 @@ my_project/
 │   │   │
 │   │   ├── utils/            # Tiny, pure funcs that do one thing, but not lib or Vue reactivity.
 │   │   │   ├── env.ts        # Calling front-end environment vars.
+│   │   │   ├── validators.ts # Custom validations for forms.
 │   │   │   └── ...
 │   │   │
 │   │   ├── views/                   # In Vue, 'views' means 'pages'. One file per route.
@@ -238,6 +239,7 @@ my_project/
 │   │   │
 │   │   ├── utils/
 │   │   │   ├── env.ts
+│   │   │   ├── validators.ts
 │   │   │   └── ...
 │   │   │
 │   │   └── consts.ts

@@ -23,7 +23,8 @@ python manage.py flush
 ```
 
 ---
-## 2) Probably you should delete all migration files from `migrations` folders!
+## 2) Probably you should delete all migration files from `migrations` folders:
+[/python/web-development/django/3-1-models-database/1-recreate-database/deleting-all-migrations](/python/web-development/django/3-1-models-database/1-recreate-database/deleting-all-migrations.md)
 
 ---
 ## 3) Run `makemigrations` and `migrate` commands again!

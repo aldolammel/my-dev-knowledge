@@ -3,15 +3,15 @@
 
 ---
 ## Before:
-- This roadmap is part of the integration between back-end and front-end: [/javascript/web-development/frontend/vue/4-backend-integration/\_integrating-roadmap](/javascript/web-development/frontend/vue/4-backend-integration/_integrating-roadmap.md)
-- Assuming the initial development roadmap is completely done: [/javascript/web-development/frontend/vue/3-frontend-initial-development/spa-dev-part1-initial](/javascript/web-development/frontend/vue/3-frontend-initial-development/spa-dev-part1-initial.md)
-- Don't be concern about art design matters. Your focus here should be the front-end structure and logics.
+- [x] This roadmap is part of the integration between back-end and front-end: [/javascript/web-development/frontend/vue/4-backend-integration/\_integrating-roadmap](/javascript/web-development/frontend/vue/4-backend-integration/_integrating-roadmap.md)
+- [x] Assuming the initial development roadmap is completely done: [/javascript/web-development/frontend/vue/3-frontend-initial-development/spa-dev-part1-initial](/javascript/web-development/frontend/vue/3-frontend-initial-development/spa-dev-part1-initial.md)
+- [x] Don't be concern about art design matters. Your focus here should be the front-end structure and logics.
 
 ---
 ## 1) (If applicable) Authentication integration:
 - [x] 1.1) Integration based on the project strategy: [/javascript/web-development/frontend/vue/4-backend-integration/authentication](/javascript/web-development/frontend/vue/4-backend-integration/authentication.md)
 
-- [ ] 1.2) (If applicable) Integration of the registration form on front-end: [/javascript/web-development/frontend/vue/4-backend-integration/registration-form-integration](/javascript/web-development/frontend/vue/4-backend-integration/registration-form-integration.md)
+- [x] 1.2) (If applicable) Integration of the registration form on front-end: [/javascript/web-development/frontend/vue/4-backend-integration/registration-form-integration](/javascript/web-development/frontend/vue/4-backend-integration/registration-form-integration.md)
 
 ---
 ## x) (If applicable) Feature integration:

@@ -3,7 +3,7 @@
 
 ---
 ## Before:
-- Using path converters: [python/web-development/django/3-2-views-and-API/2-building-urls/2-urls-from-subapp](python/web-development/django/3-2-views-and-API/2-building-urls/2-urls-from-subapp.md)
+- Using path converters: [/python/web-development/django/3-2-views-and-API/2-building-urls/2-urls-from-subapp](/python/web-development/django/3-2-views-and-API/2-building-urls/2-urls-from-subapp.md)
 
 ---
 

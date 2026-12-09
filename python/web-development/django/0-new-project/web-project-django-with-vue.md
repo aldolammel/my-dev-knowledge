@@ -47,8 +47,11 @@ If you are not responsible for this, just ignore it. If you see the possibility 
 	- List of *model class* templates:  [/python/web-development/django/3-1-models-database/\_model-class-model.py](/python/web-development/django/3-1-models-database/_model-class-model.py)
 		- List of *field classes* you need: [/python/web-development/django/3-1-models-database/field-classes](/python/web-development/django/3-1-models-database/field-classes.md)
 	- List of *admin class* templates: [/python/web-development/django/4-cms-admin/\_admin-class-model.py](/python/web-development/django/4-cms-admin/_admin-class-model.py)
-2. [x] User management tasks, including auditing for existing models: [/python/web-development/django/3-1-models-database/3-users/\_users-auth-setup](/python/web-development/django/3-1-models-database/3-users/_users-auth-setup.md)
-3. [x] (If applicable) Customizing the user model and its management: [/python/web-development/django/3-1-models-database/3-users/frontend-needs-user-auth](/python/web-development/django/3-1-models-database/3-users/frontend-needs-user-auth.md)
+2. [x] User management, including creation/changes auditing and registration support for front-end: [/python/web-development/django/3-1-models-database/3-users/\_users-auth-setup](/python/web-development/django/3-1-models-database/3-users/_users-auth-setup.md)
+	1. [x] (If applicable) Extending user authentication to the front-end: [/python/web-development/django/3-1-models-database/3-users/frontend-needs-user-auth](/python/web-development/django/3-1-models-database/3-users/frontend-needs-user-auth.md)
+3. [ ] (If applicable) Creating user registration support for front-end:
+	- For built-in *Django Templates*: [/python/web-development/django/3-2-views-and-API/user-registration-for-frontend-django-template](/python/web-development/django/3-2-views-and-API/user-registration-for-frontend-django-template.md)
+	- Or for external front-end solution: [/python/web-development/django/3-2-views-and-API/user-registration-for-frontend-external](/python/web-development/django/3-2-views-and-API/user-registration-for-frontend-external.md)
 4. [x] (If applicable) Multi-step adding detail-view or similar: [/python/web-development/django/4-cms-admin/\_what-kind-of-cms-ux-do-you-need](/python/web-development/django/4-cms-admin/_what-kind-of-cms-ux-do-you-need.md)
 5. [x] Creating validation for every model, admin and form (app-level + db-level): [/python/web-development/django/6-errors-and-validations/1-validation-basic](/python/web-development/django/6-errors-and-validations/1-validation-basic.md)
 6. [ ] (If applicable) Create every content serializer to be used by front-end: [/python/web-development/django/3-2-views-and-API/api](/python/web-development/django/3-2-views-and-API/api.md)
@@ -59,8 +62,8 @@ If you are not responsible for this, just ignore it. If you see the possibility 
 	1. ????????????? [/python/web-development/django/4-cms-admin/2-frontend-integration/with-vue/\_integration-using-pagex](_integration-using-pagex.md)
 3. [ ] Front-end design matters: [/javascript/web-development/frontend/vue/5-frontend-finishing-development/\_design-roadmap](/javascript/web-development/frontend/vue/5-frontend-finishing-development/_design-roadmap.md)
 ### 2.5) Final touches
-1. [ ] Back-end > Security reasons: change the CMS URL!
-2. [ ] Back-end > xxxx
+1. [ ] Back-end > (If applicable) Critical content seeding: [/python/web-development/django/7-middlewares-and-signals/signals/auto-instance-creation-after-migration](/python/web-development/django/7-middlewares-and-signals/signals/auto-instance-creation-after-migration.md)
+2. [ ] Back-end > Security reasons: change the CMS URL!
 3. [ ] Front-end > xxxx
 4. [ ] Front-end > xxxx
 

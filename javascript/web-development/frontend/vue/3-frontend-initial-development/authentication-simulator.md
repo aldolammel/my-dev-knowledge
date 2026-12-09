@@ -30,7 +30,7 @@ For now, this is the single source of truth for your temporary authentication st
 - [x] In `/frontend/src/composables/useAuth.ts` (or `.js`):
 ```ts
 // CRITICAL DEV SOLUTION: this user authentication is temporary before the Pinia implementation!
-// When Pinia's implementated, it takes the data from /stores/auth.ts file!
+// When Pinia's implementated, it takes the data from /stores/accounts.ts file!
 export function useAuth() {
   const isAuthenticated =
     import.meta.env.VITE_DEBUG === "true" && import.meta.env.VITE_LOCAL_FAKE_USER_LOGGED === "true";

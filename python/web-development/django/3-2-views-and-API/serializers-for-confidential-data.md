@@ -2,6 +2,10 @@
 # Examples for confidential/sensitive data
 
 ---
+## Before:
+- What is serializer: [/concepts-dev/serialization](/concepts-dev/serialization.md)
+
+---
 
 If your API demands the traffic of confidential/private data like e-mail, phone number, address, id card number, or everything that should be restricted to one person or a limited group, you as a developer, need to protect the data, making sure the API will be accessible only for authenticated and specific user(s).
 

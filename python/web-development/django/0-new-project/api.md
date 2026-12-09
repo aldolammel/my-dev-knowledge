@@ -9,26 +9,40 @@ If you're creating a project just to build up an API, be sure you will use *Djan
 ---
 ## Before:
 1. [ ] What is an API: [/api/\_about](/api/_about.md)
-2. [ ] What is a serializer: [/concepts-dev/serialization](/concepts-dev/serialization.md)
-3. [ ] The data-flow when Django's using serializers:
+2. [ ] Assuming the project got its Django app running with its database.
+3. [ ] Assuming the project already got an Web API toolkit like *Django REST Framework*: [/python/web-development/django/component-libraries/django-rest-framework/_install](/python/web-development/django/component-libraries/django-rest-framework/_install.md)
+4. [ ] Remember the Django data-flow (bottom to the top):
 ![](/python/web-development/django/django-dataflow-simplified-by-aldolammel.png)
-4. [ ] Django: assuming you have your Django project running with its database!
-5. [ ] Toolkit: assuming you have already an Web API toolkit like *Django REST Framework*: [/python/web-development/django/component-libraries/django-rest-framework/_install](/python/web-development/django/component-libraries/django-rest-framework/_install.md)
+
+---
+## Overview about how to create an API:
+**Back-end Django needs:**
+1. Make sure you already got a Model with the data (`/apps/subapp/models.py`).
+2. Create a Serializer (`/apps/subapp/serializers.py`).
+3. Create a View (`/apps/subapp/views.py`).
+4. Create a view's route (`/apps/subapp/urls_api.py`).
+5. Make sure the core is exposing sub-app routes (`/core/urls.py`).
+
+**External front-end needs:**
+- If Vue: [/javascript/web-development/frontend/vue/0-new-project/api](/javascript/web-development/frontend/vue/0-new-project/api.md)
+- If React: /xxxxxxxxxxxxx
+- If Angular: /xxxxxxxxx
 
 ---
 ## Creating the API
-If you need ideas, check this out: [/api/\_how-to-plan-an-api](/api/_how-to-plan-an-api.md)
-### 1) Converting the model data to JSON (`/apps/subapp/serializers.py`)
+### Before
+- [ ] Define the API strategy: [/api/\_how-to-plan-an-api](/api/_defining-strategy.md)
+### 1) Creating a serializer (`/apps/subapp/serializers.py`)
 - [ ] Creating a Serializer-class tied with the Model-class where the data belongs. This new serializer would demand extra careful for sensitive/confidential/private data:
 	- No: [/python/web-development/django/3-2-views-and-API/\_serializer-class-model](/python/web-development/django/3-2-views-and-API/_serializer-class-model.md)
 	- Yes: [/python/web-development/django/3-2-views-and-API/serializers-for-confidential-data](/python/web-development/django/3-2-views-and-API/serializers-for-confidential-data.md) 
 ### 2) Creating the endpoint logic (`/apps/subapp/views.py`)
 - [ ] Developing which serialized data must be sent/released externally: [/python/web-development/django/3-2-views-and-API/view-sending-data](/python/web-development/django/3-2-views-and-API/view-sending-data.md)
-### 3) Declaring the endpoints (`/apps/subapp/urls.py`):
+### 3) Declaring the endpoints (`/apps/subapp/urls.py`)
 - [ ] Pointing incoming web requests to the right `views.py` class: [/python/web-development/django/3-2-views-and-API/urls-creating-endpoint](/python/web-development/django/3-2-views-and-API/urls-creating-endpoint.md)
-### 4) Adding a friendly JSON link preview on the CMS (`/apps/subapp/admin.py`):
+### 4) Adding a friendly JSON link preview on the CMS (`/apps/subapp/admin.py`)
 - [ ] Creating a JSON link for visual inspection on CMS: [/python/web-development/django/3-2-views-and-API/admin-json-preview](/python/web-development/django/3-2-views-and-API/admin-json-preview.md)
-### 5) Test it!
+### 5) Test it
 [/python/web-development/django/\_running-app](/python/web-development/django/_running-app.md)
 
 ---

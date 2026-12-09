@@ -3,20 +3,97 @@
 
 ---
 ## Before:
-- [ ] Assuming you've done all previous steps from this user authentication roadmap: [/python/web-development/django/3-1-models-database/3-users/\_users-auth-setup](/python/web-development/django/3-1-models-database/3-users/_users-auth-setup.md)
-- [ ] Assuming the project uses [Django REST Framework](/python/web-development/django/component-libraries/django-rest-framework/_install.md) as dependency and it's already integrated.
+- [x] Assuming you've done all previous steps from basic user authentication roadmap: [/python/web-development/django/3-1-models-database/3-users/\_users-auth-setup](/python/web-development/django/3-1-models-database/3-users/_users-auth-setup.md)
+- [x] Assuming you've done all previous steps from authentication for external front-end solution: [/python/web-development/django/3-1-models-database/3-users/for-external-solution](/python/web-development/django/3-1-models-database/3-users/for-external-solution.md)
+- [x] Assuming the project uses [Django REST Framework](/python/web-development/django/component-libraries/django-rest-framework/_install.md) as dependency and it's already integrated.
 
 ---
-## 1) Creating the serializer:
-- [ ] 1.1) In `/apps/accounts/serializers.py`, create the `RegisterSerializer` class based your user class attributes to identify which fields you include in this JSON. E.g.:
+## 1) Creating the e-mail system needs for registration:
+- [x] 1.1) In `/apps/accounts/utils.py`, create a e-mail sender:
+```python
+from urllib.parse import urlencode
+
+from django.conf import settings
+from django.contrib.auth.tokens import PasswordResetTokenGenerator
+from django.core.mail import send_mail
+from django.template.loader import render_to_string
+from django.utils import translation
+from django.utils.encoding import force_bytes
+from django.utils.http import urlsafe_base64_encode
+
+
+def send_confirmation_email(user) -> None:
+    query = urlencode(
+        {
+            "uid": urlsafe_base64_encode(force_bytes(user.pk)),
+            "token": email_confirmation_token.make_token(user),
+        }
+    )
+    link = f"{settings.FRONT_URL1}/confirmed?{query}"
+
+    # TODO: Writes the email in the language the user chose at sign-up?
+    with translation.override(user.lang_ui_id):
+        subject = "Confirm your email"
+        body = render_to_string("accounts/email/confirm_email.txt", {"user": user, "link": link})
+
+    send_mail(subject, body, None, [user.email])  # None = DEFAULT_FROM_EMAIL
+```
+
+- [x] 1.2) Still in `utils.py`, create a custom token generator to be used to confirm the user registration (and their valid email address):
+```python
+# This is a custom version of the Django built-in "email_confirmation_token". This version expects the "is_active" attribute in User instance and manage its benefits.
+
+from django.contrib.auth.tokens import PasswordResetTokenGenerator
+
+
+class EmailConfirmationTokenGenerator(PasswordResetTokenGenerator):
+    key_salt = "apps.accounts.EmailConfirmationTokenGenerator"
+
+    def _make_hash_value(self, user, timestamp) -> str:
+        return f"{super()._make_hash_value(user, timestamp)}{user.is_active}"
+
+
+email_confirmation_token = EmailConfirmationTokenGenerator()
+```
+
+- [x] 1.3) In `/apps/accounts/templates/accounts/email/confirm_email.txt`, create the message:
+Simplest:
+```txt
+{% autoescape off %}
+Hi {{ username }}, welcome to <YOUR APP NAME>! Open the link below to confirm your email address:
+
+{{ link }}
+
+If you did not create this account, you can ignore this message.
+{% endautoescape %}
+```
+With translation support:
+```txt
+{% load i18n %}{% autoescape off %}{% blocktranslate with username=user.username %}Hi {{ username }}, welcome to AirProcedures! Open the link below to confirm your email address:{% endblocktranslate %}
+
+{{ link }}
+
+{% translate "If you did not create this account, you can ignore this message." %}
+{% endautoescape %}
+```
+
+---
+## 2) Creating serializers:
+- [x] 2.1) In `/apps/accounts/serializers.py`, create the `RegisterSerializer` class based your user class attributes to identify which fields you include in this JSON. E.g.:
 ```python
 from django.contrib.auth import get_user_model, password_validation
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
+from apps.<subappwhereisthelanguage> import models as <subappwhereisthelanguage>_models  # RENAME IT!
+
 from . import models
 
 User = get_user_model()
+
+#...
+
+# Registration serializers - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
 class RegisterSerializer(serializers.ModelSerializer):
@@ -25,7 +102,7 @@ class RegisterSerializer(serializers.ModelSerializer):
     # Explicit Fields declaration:
     lang_ui = serializers.SlugRelatedField(
         slug_field="code",
-        queryset=Language.objects.filter(supported_ui=True),
+        queryset=<subappwhereisthelanguage>_models.Language.objects.filter(supported_ui=True),  # RENAME IT!
     )
     password = serializers.CharField(
         write_only=True, trim_whitespace=False, style={"input_type": "password"}
@@ -37,7 +114,7 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     class Meta:
 	    # Which model class the data's coming from:
-        model = models.User
+        model = User
         # Which fields (attributes) specifically:
         fields = [
             "username",
@@ -45,7 +122,7 @@ class RegisterSerializer(serializers.ModelSerializer):
             "lang_ui",
             "password",
             "password_confirm",
-            # "accepted_terms",
+            "accepted_terms",
 			# "last_login",
 			# "date_joined",
         ]
@@ -54,16 +131,6 @@ class RegisterSerializer(serializers.ModelSerializer):
         if User.objects.filter(email__iexact=value).exists():
             raise serializers.ValidationError("A user with this email already exists.")
         return value
-        
-    def validate_lang_ui(self, value: str) -> str:
-	    if not Language.objects.filter(code=value, supported_ui=True).exists():
-	        raise serializers.ValidationError("Unsupported interface language.")
-	    return value
-
-	def validate_lang_writing(self, value: str) -> str:
-	    if not Language.objects.filter(code=value).exists():
-	        raise serializers.ValidationError("Unsupported language.")
-	    return value
 
     def validate_accepted_terms(self, value: bool) -> bool:
         if not value:
@@ -74,7 +141,7 @@ class RegisterSerializer(serializers.ModelSerializer):
         if attrs["password"] != attrs["password_confirm"]:
             raise serializers.ValidationError({"password_confirm": ["Passwords do not match."]})
 
-        # Runs AUTH_PASSWORD_VALIDATORS, including similarity to username/email:
+        # Runs Core AUTH_PASSWORD_VALIDATORS, including similarity to username/email:
         candidate = User(username=attrs["username"], email=attrs["email"])
         try:
             password_validation.validate_password(attrs["password"], user=candidate)
@@ -90,12 +157,13 @@ class RegisterSerializer(serializers.ModelSerializer):
         return User.objects.create_user(password=password, is_active=False, **validated_data)
 ```
 
-- [ ] 1.2) (If applicable) Still in the `serializers.py`, include the serializer for email confirmation using Django built-in solution:
+- [x] 2.2) (If applicable) Still in `/apps/accounts/serializers.py`, include the serializer for email confirmation using Django built-in solution:
 ```python
 from django.utils.encoding import force_str
 from django.utils.http import urlsafe_base64_decode
-from .tokens import email_confirmation_token  # original one: from django.contrib.auth.tokens import default_token_generator
+from . import utils
 
+# ...
 
 class ConfirmEmailSerializer(serializers.Serializer):
 	"""xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"""
@@ -117,14 +185,18 @@ class ConfirmEmailSerializer(serializers.Serializer):
         return attrs
 ```
 
-- [ ] 1.3) (If applicable) Still in the `serializers.py`, create a serializer for those weirdos what can't find an specific email in their inboxes: 
+- [x] 2.3) (If applicable) Still in `/apps/accounts/serializers.py`, create a serializer for weirdos that can't find an specific email in their inboxes: 
 ```python
+# ...
+
 class ResendConfirmationSerializer(serializers.Serializer):
     email = serializers.EmailField()
 ```
 
-- [ ] 1.4) (If applicable) Still in the `serializers.py`, create a serializer for languages (good example how to deal with drop-downs in this situation, creating a isolated serializer):
+- [x] 2.4) (If applicable) ATTENTION, in the language sub-app, go to `serializers.py`, and create one for languages (good example how to deal with drop-downs in this situation, creating a isolated serializer):
 ```python
+from . import models
+
 class LanguageSerializer(serializers.ModelSerializer):
     class Meta:
         model = models.Language
@@ -136,76 +208,8 @@ class LanguageSerializer(serializers.ModelSerializer):
 ```
 
 ---
-## 2) Creating the email logic for register confirmation:
-- [ ] 2.1) In `/apps/accounts/utils.py`, create a custom token generator to be used to confirm the user registration (and their valid email address):
-```python
-# This is a custom version of the Django built-in "email_confirmation_token". This version expects the "is_active" attribute in User instance and manage its benefits.
-
-from django.contrib.auth.tokens import PasswordResetTokenGenerator
-
-
-class EmailConfirmationTokenGenerator(PasswordResetTokenGenerator):
-    key_salt = "apps.accounts.EmailConfirmationTokenGenerator"
-
-    def _make_hash_value(self, user, timestamp) -> str:
-        return f"{super()._make_hash_value(user, timestamp)}{user.is_active}"
-
-
-email_confirmation_token = EmailConfirmationTokenGenerator()
-```
-- [ ] 2.2) Still in `/apps/accounts/utils.py`, create the sender itself:
-```python
-from urllib.parse import urlencode
-
-from django.conf import settings
-from .tokens import email_confirmation_token  #original one: from django.contrib.auth.tokens import default_token_generator
-from django.core.mail import send_mail
-from django.template.loader import render_to_string
-from django.utils import translation
-from django.utils.encoding import force_bytes
-from django.utils.http import urlsafe_base64_encode
-
-
-def send_confirmation_email(user) -> None:
-    query = urlencode(
-        {
-            "uid": urlsafe_base64_encode(force_bytes(user.pk)),
-            "token": email_confirmation_token.make_token(user),  # Using the custom one!
-        }
-    )
-    link = f"{settings.FRONTEND_URL}/confirmed?{query}"
-
-    # Writes the email in the language the user chose at sign-up:
-    with translation.override(user.lang_ui_id):
-        subject = "Confirm your email"
-        body = render_to_string("accounts/email/confirm_email.txt", {"user": user, "link": link})
-
-    send_mail(subject, body, None, [user.email])  # None = DEFAULT_FROM_EMAIL
-```
-- [ ] 2.3) In `/apps/accounts/templates/accounts/email/confirm_email.txt`, create the message:
-With translation support:
-```txt
-{% load i18n %}{% autoescape off %}{% blocktranslate with username=user.username %}Hi {{ username }}, welcome to AirProcedures! Open the link below to confirm your email address:{% endblocktranslate %}
-
-{{ link }}
-
-{% translate "If you did not create this account, you can ignore this message." %}
-{% endautoescape %}
-```
-Without translation support:
-```txt
-{% autoescape off %}
-Hi {{ username }}, welcome to AirProcedures! Open the link below to confirm your email address:
-
-{{ link }}
-
-If you did not create this account, you can ignore this message.
-{% endautoescape %}
-```
-
----
-## 3) Creating views:
-- [ ] 3.1) In `/apps/accounts/views.py`, create the view for the front-end's register form:
+## 3) Creating Accounts' views:
+- [x] 3.1) In `/apps/accounts/views.py`, create the view for the front-end's register form:
 ```python
 import logging
 from rest_framework.throttling import ScopedRateThrottle
@@ -230,7 +234,7 @@ class RegisterView(AccountsAPIView):
         return Response(status=status.HTTP_201_CREATED)
 ```
 
-- [ ] 3.2) Still in the file (`views.py`), create the view for the email confirmation:
+- [x] 3.2) Still in the file, create the view for the email confirmation:
 ```python
 class ConfirmEmailView(AccountsAPIView):
     def post(self, request: Request) -> Response:
@@ -243,12 +247,19 @@ class ConfirmEmailView(AccountsAPIView):
         return Response(status=status.HTTP_204_NO_CONTENT)
 ```
 
-- [ ] 3.3) Still in the file (`views.py`), create the endpoint logic for the re-sending email-confirmation:
+- [x] 3.3) Add in the `/apps/accounts/consts.py`:
 ```python
+INT_RESEND_COOLDOWN = 300  # secs, 5min.
+```
+
+- [x] 3.3) Returning to `/apps/accounts/views.py`, create the endpoint logic for the re-sending email-confirmation:
+```python
+from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from rest_framework.throttling import ScopedRateThrottle
+from . import consts, utils
 
-RESEND_COOLDOWN_SECONDS = 300
+User = get_user_model()
 
 
 class ResendConfirmationView(AccountsAPIView):
@@ -259,17 +270,16 @@ class ResendConfirmationView(AccountsAPIView):
         serializer = serializers.ResendConfirmationSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        user = models.User.objects.filter(
+        user = User.objects.filter(
             email__iexact=serializer.validated_data["email"], is_active=False
         ).first()
-        # cache.add only succeeds if the key doesn't exist yet: a per-account cooldown,
-        # so one inbox can't be flooded even by many different IPs.
+        # cache.add only succeeds if the key doesn't exist yet: a per-account cooldown, so one inbox can't be flooded even by many different IPs:
         if user and cache.add(
-            f"resend-confirmation:{user.pk}", True, timeout=RESEND_COOLDOWN_SECONDS
+            f"resend-confirmation:{user.pk}", True, timeout=consts.INT_RESEND_COOLDOWN
         ):
             try:
-                send_confirmation_email(user)
-                cache.set(f"resend-confirmation:{user.pk}", True, timeout=RESEND_COOLDOWN_SECONDS)
+                utils.send_confirmation_email(user)
+                cache.set(f"resend-confirmation:{user.pk}", True, timeout=consts.INT_RESEND_COOLDOWN)
             except Exception:
                 logger.exception("Resend confirmation failed for user id=%s", user.pk)
 
@@ -277,10 +287,12 @@ class ResendConfirmationView(AccountsAPIView):
         return Response(status=status.HTTP_204_NO_CONTENT)
 ```
 
-- [ ] 3.4) (If applicable) Still in the file (`views.py`), create the endpoint logic for the language drop-down:
+- [x] 3.4) (If applicable) ATTENTION, in your language sub-app, go to the `views.py`, and create the endpoint logic for the language drop-down:
 ```python
 from rest_framework.generics import ListAPIView
 from rest_framework.permissions import AllowAny
+
+from . import models, serializers
 
 class LanguageListView(ListAPIView):
     """Public: the registration form needs it before any login."""
@@ -291,20 +303,21 @@ class LanguageListView(ListAPIView):
     queryset = models.Language.objects.order_by("name")
     serializer_class = serializers.LanguageSerializer
 ```
+
 ---
 ## 4) Declare the endpoint routes:
-- [ ] 4.1) In `/apps/accounts/urls_api.py`:
+- [x] 4.1) In `/apps/accounts/urls_api.py`:
 ```python
 # All of them are actions, so include them in "urlpatterns":
+#...
 path("auth/register/", views.RegisterView.as_view(), name="register"),
 path("auth/confirm-email/", views.ConfirmEmailView.as_view(), name="confirm-email"),
 path("auth/resend-confirmation/", views.ResendConfirmationView.as_view(), name="resend-confirmation"),
-path("languages/", views.LanguageListView.as_view(), name="language-list"),
 ```
 
-- [ ] 4.2) (If applicable) In case the `Language` model class comes from another sub-app, create the `/apps/another_subapp/urls_api.py` following this pattern: [/python/web-development/django/z-project-examples/proj-aldolammel-style/apps/sub_app_1/urls_api.py](/python/web-development/django/z-project-examples/proj-aldolammel-style/apps/sub_app_1/urls_api.py) 
+- [x] 4.2) (If applicable) In case the `Language` model class comes from another sub-app, create the `/apps/another_subapp/urls_api.py` following this pattern: [/python/web-development/django/z-project-examples/proj-aldolammel-style/apps/sub_app_1/urls_api.py](/python/web-development/django/z-project-examples/proj-aldolammel-style/apps/sub_app_1/urls_api.py) 
 
-- [ ] 4.3) (If applicable) Add in that `/apps/another_subapp/urls_api.py` inside the `urlpatterns` list:
+- [x] 4.3) (If applicable) Add in that `/apps/another_subapp/urls_api.py` inside the `urlpatterns` list:
 ```python
 #...
 
@@ -313,25 +326,24 @@ path("languages/", views.LanguageListView.as_view(), name="language-list"),
 #...
 ```
 
-- [ ] 4.4) (If applicable) In case the `Language` model class comes from another sub-app, declare the sub-app API endpoint address in `/core/urls.py`:
+- [x] 4.4) (If applicable) In case the `Language` model class comes from another sub-app (like in this entire roadmap), declare the sub-app API endpoint address in `/core/urls.py`:
 ```python
 path("api/<subappname>/", include("apps.<subappname>.urls_api")),
 ```
 
 ---
-## 5) Configuration on the core:
-- [ ] Before:
+## 5) Configuring the Django Core:
+- [x] Before:
 	- Assuming you know how to check/create environment vars for Django: [/python/web-development/django/3-1-models-database/env-vars-on-django](/python/web-development/django/3-1-models-database/env-vars-on-django.md)
 
-- [ ] 5.1) Define these env vars:
+- [x] 5.1) (If applicable) Define these env vars:
 ```python
-FRONTEND_URL = env("FRONTEND_URL")  # e.g. http://localhost:5173 in dev
-DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="planeprocedures@gmail.com")
-# Dev: emails are printed in the runserver terminal. In prod, set an SMTP backend via env.
-EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend")
+FRONT_URL1 = env("FRONT_URL1")  # e.g. http://localhost:5173 in dev
+EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend")  # Option: django.core.mail.backends.smtp.EmailBackend
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL")
 ```
 
-- [ ] 5.2) Add the Throttle Rates in the current DRF dictionary:
+- [x] 5.2) Add the Throttle Rates in the current DRF dictionary:
 ```python
 REST_FRAMEWORK = {
 	#...

@@ -1,4 +1,4 @@
-#### Python > Django > E-email
+#### Python > Django > E-mail
 # Configuring e-mail service in Django
 
 ---
@@ -7,7 +7,7 @@
 # ...
 
 # Email settings:
-EMAIL_BACKEND = env('EMAIL_BACKEND', default='django.core.mail.backends.smtp.EmailBackend')
+EMAIL_BACKEND = env('EMAIL_BACKEND', default='django.core.mail.backends.console.EmailBackend')  # Option: django.core.mail.backends.smtp.EmailBackend
 EMAIL_HOST = env('EMAIL_HOST')
 EMAIL_PORT = env('EMAIL_PORT')
 EMAIL_USE_TLS = env('EMAIL_USE_TLS', default=True)

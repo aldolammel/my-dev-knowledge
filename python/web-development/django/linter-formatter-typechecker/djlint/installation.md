@@ -78,3 +78,12 @@ Using VSCode:
 
 ---
 
+Done.
+
+---
+## How to check errors and fix them:
+[/python/web-development/django/linter-formatter-typechecker/djlint/checking-and-fixing-errors](/python/web-development/django/linter-formatter-typechecker/djlint/checking-and-fixing-errors.md)
+
+
+
+

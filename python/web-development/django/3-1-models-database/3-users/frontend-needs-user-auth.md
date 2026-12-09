@@ -1,9 +1,11 @@
 #### Python > Django > Authenticated Users
-# Front-end needs user authentication
+# Extending user authentication to the front-end
 
 ---
 
-If your project requires a login from a front-end's form, and/or to show *User Profile* as a page on there, or even a simple user registering from the front-end, you must use these roadmap. Let's create another model/table in order to isolate extra data associate with each user. That's why here you'll create a `UserProfile` class.
+If your project requires a login from a front-end's form, and/or to show *User Profile* as a page on there, or even a simple user registering from the front-end, you must use these roadmap, regardless what front-end solution the project requires, Django demands these settings. 
+
+Let's create another model/table in order to isolate extra data associate with each user. That's why here you'll create a `UserProfile` class.
 
 ---
 ## Before:
@@ -15,9 +17,40 @@ If your project requires a login from a front-end's form, and/or to show *User P
 
 ---
 ## 2) (If applicable) In `/apps/accounts/validators.py`:
-- [x] In case users can be registered through the front-end, create the opt-in validation for `validators.py` file:
+- [x] 2.1) First, include these constants in `/apps/accounts/consts.py`:
+```python
+# OTHERS
+#...
+INT_USERNAME_MIN = 3 # Duplicated on front-end (/frontend/<PATH---HEREEEEEEEEEEEEEEEEEEEEE)
+INT_USERNAME_MAX = 15 # Duplicated on front-end (/frontend/<PATH---HEREEEEEEEEEEEEEEEEEEEEE)
+```
+
+- [x] 2.2) In case users can be registered through the front-end, create the opt-in validation for `validators.py` file:
 ```python
 from django.core.exceptions import ValidationError
+from . import consts
+
+def validate_username(value: str) -> None:
+	"""Additional server-side validation for username requirements.
+	CRITICAL: It's duplicated with the front-end's /<XXXXXXXXXXXXXXXXXXXX--PATH-HERE--XXXXXXXXXXXXXXXXXXXX>!"""
+	
+	if not consts.INT_USERNAME_MIN <= len(value) <= consts.INT_USERNAME_MAX:
+		raise ValidationError(
+			"Username must contain between 3 and 15 characters.",
+			code="invalid_length",
+		)
+	
+	if not value[0].islower() or not value[0].isalpha():
+		raise ValidationError(
+			"Username must start with a lowercase letter.",
+			code="invalid_start",
+		)
+	
+	if not all(char.islower() or char.isdigit() or char in "_.-" for char in value):
+		raise ValidationError(
+			"Username can contain only lowercase letters, numbers, underscores, periods, and hyphens.",
+			code="invalid_characters",
+		)
 
 def validate_user_agreement(is_superuser: bool = False, accepted_terms: bool = False):
 	"""Server-side validation for ordinary users to accept the app's terms."""
@@ -41,6 +74,11 @@ from . import validators
 class User(AbstractUser):
 	"""Overriding the original fields just to custom them (as translating, for example)."""
 	
+	username = models.CharField(
+		max_length=15,
+		unique=True,
+		validators=[validators.validate_username],
+	)
 	email = models.EmailField(
 		max_length=255,
 		unique=True,
@@ -75,7 +113,6 @@ class User(AbstractUser):
 		help_text="",
 		# error_messages in validators.py
 	)
-	# 'username' from the built-in class AbstractUser.
 	# 'password' from the built-in class xxxxx.
 	# 'date_joined' (like a created_at) from the built-in class AbstractUser.
 	# 'last_login' from the built-in class AbstractBaseUser.
@@ -171,8 +208,8 @@ LOGOUT_REDIRECT_URL = 'accounts:login'  # On CMS only!
 ```
 
 ---
-## 7) In `/core/urls.py`:
-- [x] In `/core/urls.py`:
+## 7) In Django Core:
+- [x] Declare the new sub-app router, in `/core/urls.py`:
 ```python
 # CORE ENDPOINTS DECLARATION:
 # ...
@@ -187,7 +224,7 @@ path('accounts/', include('apps.accounts.urls')),
 
 ---
 ## 9) In `/apps/accounts/forms.py`:
-- [x] In `/apps/accounts/forms.py`:
+- [x] In `/apps/accounts/forms.py` create these Admin forms customizations:
 ```python
 from typing import Any
 from django import forms
@@ -242,7 +279,7 @@ from . import forms, models
 
 
 class UserProfileInline(admin.StackedInline):
-	'''xxxxxxxxxxxxxxxxxxxxxxxx'''
+	'''UserProfile data to be used in the Admin detail-view of User's instance.'''
     model = models.UserProfile
     fk_name = "user"  # required: UserProfile has two FKs to User (user and updated_by)
     can_delete = False  # the profile lives and dies with its user
@@ -263,7 +300,7 @@ class UserProfileInline(admin.StackedInline):
 
 @admin.register(models.User)
 class UserAdmin(DjangoUserAdmin):
-	'''xxxxxxxxxxxxxxxxxxxxxxxx'''
+	'''Customizing the management of the users on the CMS.'''
     form = forms.AdminUserChangeForm
     add_form = forms.AdminUserCreationForm
     inlines = [UserProfileInline]
@@ -363,7 +400,7 @@ class UserAdmin(DjangoUserAdmin):
 
 @admin.register(models.UserProfile)
 class UserProfileAdmin(admin.ModelAdmin):
-	'''xxxxxxxxxxxxxxxxxxxxxxxx'''
+	'''Customizing the management of the user profiles on the CMS, individually.'''
     list_display = (
 	    "user",
 	    # "bio",
@@ -412,7 +449,7 @@ class UserProfileAdmin(admin.ModelAdmin):
 ```
 
 ---
-## 11) Creating endpoints logic and its routes:
+## 11) Authentication needs based on the front-end solution:
 - [x] Which front-end solution this project demand (it should be declared in the project's [TDD](/python/web-development/django/document-templates/tdd.md)):
 	- 11A) Built-in Django solution (Django Template): [/python/web-development/django/3-1-models-database/3-users/for-django-template](/python/web-development/django/3-1-models-database/3-users/for-django-template.md)
 	- 11B) Or external front-end solution: [/python/web-development/django/3-1-models-database/3-users/for-external-solution](/python/web-development/django/3-1-models-database/3-users/for-external-solution.md)

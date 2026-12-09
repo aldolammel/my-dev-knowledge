@@ -12,19 +12,16 @@ E.g.
 The error type is between parentheses!
 
 Ignoring a specific error type:
-        
 ```python
-<your code line>  # type: ignore[operator]
+something  # type: ignore[operator]
 ```
 
 Ignoring more than one specific error type:
-        
 ```python
-<your code line>  # type: ignore[assignment, misc]
+something  # type: ignore[assignment, misc]
 ```
 
 Ignoring any error type (NOT RECOMMENDED):
-        
 ```python
-<your code line>  # type: ignore
+something  # type: ignore
 ```

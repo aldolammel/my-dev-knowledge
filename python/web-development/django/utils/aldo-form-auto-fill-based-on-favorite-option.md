@@ -1,5 +1,5 @@
 #### Python > Django > Utils
-# Auto fill form fields based on known use preferences
+# Auto fill form fields based on known user preferences
 
 ---
 ## Context:
