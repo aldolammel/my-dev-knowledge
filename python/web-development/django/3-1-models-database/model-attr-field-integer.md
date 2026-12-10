@@ -29,9 +29,9 @@ class Product(...):
 - default=0 ....................................... Default value.
 - null=True	........................................ Allows NULL in the database.
 - blank=True ..................................... Allows the field to be left empty in forms.
-- validators=[...] ................................ Restricts allowed values.
+- [validators](/python/web-development/django/3-1-models-database/validators.md)=[...] ................................ Restricts allowed values.
 - choices= .......................................... Limits the field to predefined integer values.
-- db_index=True ............................... Creates a database index for faster lookups.
+- [db_index](/python/web-development/django/3-1-models-database/arg-db_index.md)=True ............................... Creates a database index for faster [lookups](/python/web-development/django/3-1-models-database/field-lookups.md).
 
 ---
 ## More examples:

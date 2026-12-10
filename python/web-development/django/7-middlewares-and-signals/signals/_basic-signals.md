@@ -18,6 +18,6 @@ class MySubappConfig(AppConfig):
 ```
 
 ---
-## Using signals to create instances automatically:
+## Seeding: using signals to create instances automatically:
 [/python/web-development/django/7-middlewares-and-signals/signals/auto-instance-creation-after-migration](/python/web-development/django/7-middlewares-and-signals/signals/auto-instance-creation-after-migration.md)
 

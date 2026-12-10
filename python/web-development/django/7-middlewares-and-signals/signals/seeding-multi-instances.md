@@ -41,6 +41,8 @@ DIC_INITIAL_SEED_DATA = {
 	),
 }
 ```
+Tip: don't include auto-created fields like automatic-slug creation based on a title, for example. 
+
 In `/apps/subapp/signals.py` (if it doesn't exist yet, create it):
 ```python
 from typing import cast
@@ -49,14 +51,16 @@ from django.dispatch import receiver
 from . import consts, models
 
 @receiver(post_migrate)
-def seed_initial_platform_data(sender, **kwargs):
-	"""Create baseline fruits and language records for new installations."""
+def seed_initial_subapp_data(sender, **kwargs):
+	"""Create baseline fruits and language records for new installations post-first-migration."""
 	if sender.name != "apps.fruits":
 		return
 	
 	for fruits_data in consts.DIC_INITIAL_SEED_DATA["fruits"]:
 		models.Fruits.objects.get_or_create(
+			# Lookup fields only (unique=True):
 			name=fruits_data["name"],
+			# Those fields that are not lookup fields (unique=False):
 			defaults={
 				"domain": cast(str, fruits_data["domain"]),
 				"is_active": cast(bool, fruits_data["is_active"]),
@@ -65,17 +69,20 @@ def seed_initial_platform_data(sender, **kwargs):
 	
 	for language_data in consts.DIC_INITIAL_SEED_DATA["languages"]:
 		models.Language.objects.get_or_create(
+			# Lookup fields only (unique=True):
 			code=language_data["code"],
+			name=language_data["name"],
+			# Those fields that are not lookup fields (unique=False):
 			defaults={
-				"name": cast(str, language_data["name"]),
 				"supported_ui": cast(bool, language_data["supported_ui"]),
 			},
 		)
 ```
+More about *lookups*: [/python/web-development/django/3-1-models-database/field-lookups](/python/web-development/django/3-1-models-database/field-lookups.md)
 
 ---
-## 2) Connect the signals to the `apps.py`:
-In `subapp_name/apps.py`:
+## 2) Connect signals to the `apps.py`:
+In `/apps/subapp/apps.py`:
 ```python
 from django.apps import AppConfig
 
@@ -89,15 +96,24 @@ class YourSubappConfig(AppConfig):
 ```
 
 ---
-## 3) (Optional) Blocking the deletion of seed instances:
+## 3) (Optional) Flag models that are seeding:
+In `/models.py`:
+```python
+class Something(...):
+	"""ATTENTION: this model's seeding in consts.DIC_INITIAL_SEED_DATA."""
+
+```
+
+---
+## 4) (Optional) Blocking the deletion of seed instances:
 [/python/web-development/django/4-cms-admin/1-customizing/removing-cms-permission-to-delete](/python/web-development/django/4-cms-admin/1-customizing/removing-cms-permission-to-delete.py)
 
 ---
-## 4) (Optional) Blocking the addition of new instances:
+## 5) (Optional) Blocking the addition of new instances:
 [/python/web-development/django/4-cms-admin/1-customizing/removing-cms-permission-to-add](/python/web-development/django/4-cms-admin/1-customizing/removing-cms-permission-to-add.py)
 
 ---
-## 5) Done!
+## 6) Done!
 Now, every time the `migrate` command is run, Django will execute that function, making sure those instances exist!
 
 ---

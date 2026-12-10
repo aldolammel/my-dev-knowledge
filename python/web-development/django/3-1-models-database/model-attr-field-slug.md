@@ -8,20 +8,39 @@ A specialized CharField for storing URL-friendly slugs. A slug typically contain
 Field look-like on front-end:
 - Generating URLs for blog posts: `/blog/my-awesome-post-title/` where my-awesome-post-title is the slug.
 
-Example:
+---
+## Example:
+```python
+class Something(models.Model):
+	name = models.CharField(..., blank=False, ...)
+	slug = models.SlugField(
+		unique=True,
+		db_index=True,  # Extremely recommended for this field class!
+		max_length=200, 
+		default='', 
+		blank=False,
+		null=False,
+		verbose_name="Slug",
+		help_text="",
+	)
+```
+
+---
+## Auto-creation based on another attribute:
+In this example, the `slug` field is NOT editable and it value depends what is filled in `name` field:
 ```python
 from django.utils.text import slugify
 
-class Movie(models.Model):
-	name = models.CharField(...)
+class Something(models.Model):
+	name = models.CharField(..., blank=False, ...)
 	slug = models.SlugField(
-		# unique=True,  # Db-level constraint - Only turn this arg on if the slug will be created manually (not based in other attr).
 		max_length=200, 
+		# unique=True,  # Db-level constraint - Only turn this True if it'll be created manually or this field will be tied to a to_field in ForeignKey.
+		db_index=True,  # Extremely recommended for this field class!
 		default='', 
-		editable=False,  # Auto-generated in save().
+		editable=False,  # Auto-generated in save(). <----------------------------------------------
 		blank=True,  # Once it's auto-generated in save(), it'll pass empty for clean().
 		null=False, 
-		db_index=True,  # Extremely recommended for this field class!
 		verbose_name="xxxxxx",
 		help_text="",
 	)
@@ -31,9 +50,9 @@ class Movie(models.Model):
 		# Runs full validation before saving:
 		self.full_clean()
 		# Defining the slug based on the name:
-		if self.name:
-			self.slug = slugify(self.name)
-			super().save(*args, **kwargs)
+		self.slug = slugify(self.name)  # Make sure name attr is mandatory!  <----------------------------------------------
+		# Saving:
+		super().save(*args, **kwargs)
 
 ```
 

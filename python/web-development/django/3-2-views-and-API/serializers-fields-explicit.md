@@ -7,19 +7,24 @@
 
 ---
 
-Use them when you can retrieve the information directly from a model field or a related model field. For example, *DRF* already knows how to retrieve model attributes and relationships. You don't need to write a method (option C) just to access them.
+Use them when you can retrieve the information directly from a model field or a related model field. For example, *DRF* already knows how to retrieve model attributes and relationships. You don't need to write a method just to access them.
+
+---
+## Example: you wanna get the name of something, and not its `id`:
+
 Context (`models.py`):
 ```python
 class Something(...):
 	platform = models.ForeignKey(Platform, ...)
 	created_by = models.ForeignKey(User, ...)
+	# ...
 ```
 In `serializers.py`:
 ```python
 from rest_framework import serializers
 from . import models
 
-class SomethingSerializer(serializers.ModelSerializer):
+class SomethingSerializer(...):
 
     # Explicit Fields declaration:
     platform = serializers.CharField(
@@ -38,11 +43,41 @@ class SomethingSerializer(serializers.ModelSerializer):
         fields = [
             "platform",
             "created_by",
+            # ...
         ]
 ```
 
+---
+## Example: you wanna another field as the model primary key in serializer:
+Context (`models.py`):
+```python
+class Something(...):
+	platform = models.ForeignKey(Platform, ...)
+	code = models.SlugField(...)
+	# ...
+```
+In `serializers.py`:
+```python
+from rest_framework import serializers
+from . import models
 
+class SomethingSerializer(...):
 
+    # Explicit Fields declaration:
+    platform = serializers.SlugRelatedField(
+        slug_field="code",
+        queryset=models.Something.objects.all()
+    )
+	
+	# ...
+	
+    class Meta:
+        # ...
+        fields = [
+            "platform",  # On JSON you will se the platform as a code like "dcs" instead of an id.
+            # ...
+        ]
+```
 
 ---
 ## Other serializer field types:
