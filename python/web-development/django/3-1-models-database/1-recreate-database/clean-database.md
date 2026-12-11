@@ -1,9 +1,9 @@
-#### Python > Django:
+#### Python > Django > Database
 # Clean the database using `flush` command:
 
 ---
 
-This command clears all data from all tables in our Django database, preserving the tables and columns only:
+This command clears all data from all tables in our Django database, preserving the tables and columns only. Yes, it just delete rows (content).
 
 ---
 ## Before: 

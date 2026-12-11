@@ -9,21 +9,21 @@
 ---
 ## 1) Let's perform the database basic tasks:
 It creates the database with basic tables:
-```
+```bash
 python manage.py migrate
 ```
 Or:
-```
+```bash
 uv run manage.py migrate
 ```
 
 ---
 ## 2) Creating the admin user:
-```
+```bash
 python manage.py createsuperuser
 ```
 Or:
-```
+```bash
 uv run manage.py createsuperuser
 ```
 

@@ -10,7 +10,7 @@
 ## 1) Setup:
 
 **Database:**
-1. [ ] What db should be used: /database/00-new-project/
+1. [ ] What db should be used: (folder) `/database/00-new-project/`
 
 **Back-end:**
 1. [ ] Basic installations: [/python/web-development/django/1-install-and-first-steps/0-django-installation-and-setup](/python/web-development/django/1-install-and-first-steps/0-django-installation-and-setup.md)

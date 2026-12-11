@@ -2,10 +2,16 @@
 # Deleting all `migrations` files
 
 ---
+## Before:
+- Assuming you built the Django placing its sub-apps in `/apps/` folder.
 
-Important: assuming you got all sub-apps in your application `/apps/` folder:
-
+---
+## Deleting all migration files:
 ```bash
-# delete all migration files except __init__.py, in every app
 find apps -path "*/migrations/*.py" ! -name "__init__.py" -delete
 ```
+
+---
+
+
+

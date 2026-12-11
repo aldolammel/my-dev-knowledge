@@ -1,4 +1,4 @@
-#### Python > Django:
+#### Python > Django > Database
 # Clean a specific table:
 
 ---

@@ -1,19 +1,22 @@
-[seeding-singleton](/python/web-development/django/7-middlewares-and-signals/signals/seeding-singleton.md)
 #### Python > Django > Signals > Seeding
-# Creating multiple instances automatically after a migration command
+# Seeding: creating multiple instances automatically (or re-check them) after a new migration command (forever)
+
+---
+
+==WARNING:== this is not to create content initially in your app. It looks that but this signals approach is to create the initial data AND re-add this if something is changed or deleted. If you wanna just include an initial data, but just once, you are looking for [data migration's seeding](python/web-development/django/5-data-migration-and-uploads/data-migration/seeding-initial-data-migration.md).
 
 ---
 ## Before:
 1. You must have your model classes done: [/python/web-development/django/3-1-models-database/\_model-class-model.py](/python/web-development/django/3-1-models-database/_model-class-model.py)
 
 ---
-## 1) Create the function where you are creating those instances you need:
+## 1) Create the content dictionary and the function that will populate it:
 In `/apps/subapp/consts.py`:
 ```python
 #...
 
 # OTHERS
-DIC_INITIAL_SEED_DATA = {
+DIC_CONTINUOUS_SEED_DATA = {
 	"fruits": (
 		{
 			"name": "Orange",
@@ -56,7 +59,7 @@ def seed_initial_subapp_data(sender, **kwargs):
 	if sender.name != "apps.fruits":
 		return
 	
-	for fruits_data in consts.DIC_INITIAL_SEED_DATA["fruits"]:
+	for fruits_data in consts.DIC_CONTINUOUS_SEED_DATA["fruits"]:
 		models.Fruits.objects.get_or_create(
 			# Lookup fields only (unique=True):
 			name=fruits_data["name"],
@@ -67,7 +70,7 @@ def seed_initial_subapp_data(sender, **kwargs):
 			},
 		)
 	
-	for language_data in consts.DIC_INITIAL_SEED_DATA["languages"]:
+	for language_data in consts.DIC_CONTINUOUS_SEED_DATA["languages"]:
 		models.Language.objects.get_or_create(
 			# Lookup fields only (unique=True):
 			code=language_data["code"],
@@ -81,7 +84,7 @@ def seed_initial_subapp_data(sender, **kwargs):
 More about *lookups*: [/python/web-development/django/3-1-models-database/field-lookups](/python/web-development/django/3-1-models-database/field-lookups.md)
 
 ---
-## 2) Connect signals to the `apps.py`:
+## 2) Declare the Signals file to the sub-app:
 In `/apps/subapp/apps.py`:
 ```python
 from django.apps import AppConfig
@@ -96,11 +99,11 @@ class YourSubappConfig(AppConfig):
 ```
 
 ---
-## 3) (Optional) Flag models that are seeding:
+## 3) (Optional) Flag models that are been used for seeding:
 In `/models.py`:
 ```python
 class Something(...):
-	"""ATTENTION: this model's seeding in consts.DIC_INITIAL_SEED_DATA."""
+	"""ATTENTION: this model's seeding in consts.DIC_CONTINUOUS_SEED_DATA."""
 
 ```
 
