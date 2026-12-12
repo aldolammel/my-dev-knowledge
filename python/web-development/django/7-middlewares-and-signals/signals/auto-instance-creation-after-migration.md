@@ -13,7 +13,7 @@ For repeatable seeding, development fixtures, or data maintenance, create an ini
 
 ---
 ## For initial data only, without protection against changes and deletion:
-[python/web-development/django/5-data-migration-and-uploads/data-migration/seeding-initial-data-migration](python/web-development/django/5-data-migration-and-uploads/data-migration/seeding-initial-data-migration.md)
+[/python/web-development/django/5-data-migration-and-uploads/data-migration/seeding-initial-data-migration](/python/web-development/django/5-data-migration-and-uploads/data-migration/seeding-initial-data-migration.md)
 
 
 
