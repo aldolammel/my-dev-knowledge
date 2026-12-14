@@ -87,7 +87,7 @@ How to build more type declarations for TypeScript: [/javascript/js-knowledge/ts
 
 - [x] 1A.6) Add a new constant in `/frontend/src/consts.ts` (or `.js`):
 ```ts
-export const ACCOUNTS_API_BASE_PATH = "api/accounts/";
+export const PATH_ACCOUNTS_API = "api/accounts/";
 ```
 
 - [x] 1A.7) API layer in `/frontend/src/api/accounts.ts`:
@@ -96,22 +96,22 @@ export const ACCOUNTS_API_BASE_PATH = "api/accounts/";
 
 import { http } from "@/api/http";  // Dont use `import axios from "axios"` if you're working with a dedicated instance (http.ts) ;)!
 import type { LoginPayload, User } from "@/types/accounts";
-import { ACCOUNTS_API_BASE_PATH } from "@/consts";
+import { PATH_ACCOUNTS_API } from "@/consts";
 
 export const accountsApi = {
 	// Makes BACK-END set the `csrftoken` cookie (needed before any unsafe request):
 	async fetchCsrf(): Promise<void> {
-		await http.get(`${ACCOUNTS_API_BASE_PATH}auth/csrf/`);
+		await http.get(`${PATH_ACCOUNTS_API}auth/csrf/`);
 	},
 	async login(payload: LoginPayload): Promise<User> {
-		const { data } = await http.post<User>(`${ACCOUNTS_API_BASE_PATH}auth/login/`, payload);
+		const { data } = await http.post<User>(`${PATH_ACCOUNTS_API}auth/login/`, payload);
 		return data;
 	},
 	async logout(): Promise<void> {
-		await http.post(`${ACCOUNTS_API_BASE_PATH}auth/logout/`);
+		await http.post(`${PATH_ACCOUNTS_API}auth/logout/`);
 	},
 	async me(): Promise<User> {
-		const { data } = await http.get<User>(`${ACCOUNTS_API_BASE_PATH}auth/me/`);
+		const { data } = await http.get<User>(`${PATH_ACCOUNTS_API}auth/me/`);
 		return data;
 	},
 };

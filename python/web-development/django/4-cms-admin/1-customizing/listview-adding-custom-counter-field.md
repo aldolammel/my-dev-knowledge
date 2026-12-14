@@ -23,6 +23,18 @@ class ExampleModelAdmin(admin.ModelAdmin):
     # Defining custom method field labels:
     n_elements.short_description = "Nº de elementos"  # type: ignore[attr-defined]
 ```
+Similar, but consulting an external model though [queryset filtering](/python/web-development/django/3-2-views-and-API/1-building-views-context/function-based/QuerySet-filtering.py):
+```python
+def number_of_steps(self, obj):
+	"""Custom method field: to count how many steps the section owned."""
+	qs = models.StepCommon.objects.filter(proc_section=obj.pk)
+	if qs.count() >= 1:
+		return qs.count()
+	return "-"
+	
+# Defining method field labels:
+number_of_steps.short_description = "Steps" # type: ignore[attr-defined]
+```
 
 ---
 ## List-view: adding a new field:

@@ -54,13 +54,13 @@ export const accountsApi = {
 	//...
 	
 	async register(payload: RegisterPayload): Promise<void> {
-		await http.post(`${ACCOUNTS_API_BASE_PATH}auth/register/`, payload);
+		await http.post(`${PATH_ACCOUNTS_API}auth/register/`, payload);
 	},
 	async confirmEmail(payload: ConfirmEmailPayload): Promise<void> {
-        await http.post(`${ACCOUNTS_API_BASE_PATH}auth/confirm-email/`, payload);
+        await http.post(`${PATH_ACCOUNTS_API}auth/confirm-email/`, payload);
     },
     async resendConfirmation(email: string): Promise<void> {
-	    await http.post(`${ACCOUNTS_API_BASE_PATH}auth/resend-confirmation/`, { email });
+	    await http.post(`${PATH_ACCOUNTS_API}auth/resend-confirmation/`, { email });
 	},
 };
 ```

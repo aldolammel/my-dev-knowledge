@@ -21,7 +21,7 @@ class SomethingForm(...):
 		"""Dunder method called 'constructor' that runs automatically when a class instance is created."""
 		super().__init__(*args, **kwargs)
 		
-		# REMEMBER WHY to use 'attrname_id' instead of attrname.pk or .id:
+		# REMEMBER WHY to use 'attname_id' instead of attname.pk or .id:
 		# /python/web-development/django/3-1-models-database/4-querysets/attname.md
 		
 		# The family comes from the current instance (or from request.session if a new adding):

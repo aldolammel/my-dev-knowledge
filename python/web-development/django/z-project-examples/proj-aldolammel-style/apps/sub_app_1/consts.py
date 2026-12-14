@@ -3,8 +3,8 @@
 
 
 # PATHS - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-#PATH_API_SOMETGHING = "api/something"  # It's also declared in /frontend/src/stores/global.js
-#PATH_JSON_CATS = "c"  # It's also declared in /frontend/src/router/router.js
+PATH_<SUBAPPSNAME> = "<subappsname>/"  # Use it, for example, in /core/urls.py.
+#PATH_<SUBAPPSNAME>_API = f"api/{PATH_<SUBAPPSNAME>}"
 #PATH_IMG = "something/images/"
 #PATH_FILE = "something/to_download/"
 

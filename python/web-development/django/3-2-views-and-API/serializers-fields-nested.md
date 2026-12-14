@@ -9,51 +9,108 @@
 
 Use it when you want to include data from another serializer in the current one.
 
-Context (`models.py`):
+---
+
+**Context:** A basket can have many packages. A package can have many fruits.
+In `models.py`:
 ```python
-class Menu(...):
-	# ...
-	
-class MenuLink(...):
-	menu = models.ForeignKey(Menu, related_name="menu_links")
+class Basket(models.Model):
+    #...
+
+class Package(models.Model):
+    basket = models.ForeignKey(
+        Basket,
+        related_name="basket_packages",
+        #...
+    )
+    #...
+
+class Fruit(models.Model):
+    package = models.ForeignKey(
+        Package,
+        related_name="package_fruits",
+        #...
+    )
+    #...
 ```
 In `serializers.py`:
 ```python
 from rest_framework import serializers
-from . import models
 
-class MenuLinkSerializer(serializers.ModelSerializer):
-	class Meta:
-		model = models.MenuLink
-		# ...
 
-class MenuSerializer(serializers.ModelSerializer):
-	# ...
-	
-	# Nested Fields (other serializer-based) declaration:
-	links = MenuLinkSerializer(
-		many=True,
-		source="menu_links",  # CRUCIAL!
-		read_only=True,
-		allow_null=True,
-	)
-	
-	# ...
-	
-	class Meta:
-		# Which model class the data's coming from:
-		model = models.Menu
-		# Which fields (attributes) specifically:
-		fields = [
-			# ...
-			"links", # Custom field
+class FruitSerializer(...):
+    class Meta:
+        model = models.Fruit
+        fields = [...]
+
+
+class PackageSerializer(...):
+    # Nested Fields (other serializer-based) declaration:
+    fruits = FruitSerializer(
+        source="package_fruits",  # related_name (CRUCIAL!)
+        many=True,
+        read_only=True,
+    )
+
+    class Meta:
+	    # Which model class the data's coming from:
+        model = models.Package
+        # Which fields (attributes) specifically:
+        fields = [
+	        "id",
+	        "fruits",  # Nested field.
 		]
-	# ...
+
+
+class BasketSerializer(...):
+    # Nested Fields (other serializer-based) declaration:
+    packages = PackageSerializer(
+        source="basket_packages",  # related_name (CRUCIAL!)
+        many=True,
+        read_only=True,
+    )
+
+    class Meta:
+	    # Which model class the data's coming from:
+        model = models.Basket
+        # Which fields (attributes) specifically:
+        fields = [
+	        "id",
+	        "packages",  # Nested field.
+		]
 ```
+In `views.py`:
+```python
+from rest_framework import viewsets
+from . import models, serializers
 
-
-
-
+class BasketViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = models.Basket.objects.prefetch_related(
+        "basket_packages__package_fruits"
+    )
+    serializer_class = serializers.BasketSerializer
+```
+Output JSON:
+```json
+{
+  "id": 1,
+  "packages": [
+    {
+      "id": 1,
+      "fruits": [
+        {"name": "Banana", "quantity": 1},
+        {"name": "Orange", "quantity": 2}
+      ]
+    },
+    {
+      "id": 2,
+      "fruits": [
+        {"name": "Apple", "quantity": 3}
+      ]
+    }
+  ]
+}
+```
 
 ---
 ## Other serializer field types:

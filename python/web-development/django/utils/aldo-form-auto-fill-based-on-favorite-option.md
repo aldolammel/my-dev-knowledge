@@ -71,7 +71,7 @@ class SomethingForm(...):
 		# FAVORITE LANGUAGE
 		# If applicable, auto-select a user preference:
 		self.initial["language"] = utils.load_user_preference(
-			"profile_table",
+			"user_table",
 			self,
 			self.request,
 			self.instance.language_id,
@@ -102,6 +102,7 @@ class SomethingAdmin(admin.ModelAdmin):
 		
 		return form
 ```
+
 ---
 
 

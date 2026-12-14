@@ -1,5 +1,5 @@
 #### Python > Django > API > Serializers > Relational field classes
-# SlugRelatedField()
+# `SlugRelatedField()`
 
 ---
 ## Before:
@@ -29,8 +29,8 @@ lang_ui = serializers.SlugRelatedField(
 ```
 
 ---
-## Similar logic, but for database-level, is the `to_field` arg:
-One thing doesn't replace other, then on model classes, you can use it: [/python/web-development/django/3-1-models-database/arg-to_field](/python/web-development/django/3-1-models-database/arg-to_field.md)
+## Similar logic, but for database-level, is the `to_field` arg (NOT RECOMMENDED):
+One thing doesn't replace other, then on model classes, you can use it for very specific cases: [/python/web-development/django/3-1-models-database/arg-to_field](/python/web-development/django/3-1-models-database/arg-to_field.md)
 
 ---
 ## Similar field classes:

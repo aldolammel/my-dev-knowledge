@@ -27,7 +27,7 @@ class ExampleModelAdmin(admin.ModelAdmin):
 
 ---
 ## List-view: adding a custom field with counter function:
-[/python/web-development/django/4-cms-admin/1-customizing/listview-adding-custom-field-with-counter-function](/python/web-development/django/4-cms-admin/1-customizing/listview-adding-custom-field-with-counter-function.md)
+[python/web-development/django/4-cms-admin/1-customizing/listview-adding-custom-counter-field](python/web-development/django/4-cms-admin/1-customizing/listview-adding-custom-counter-field.md)
 ## List-view: adding a new hyperlink-field:
 [/python/web-development/django/4-cms-admin/1-customizing/listview-adding-custom-hyperlink-field](/python/web-development/django/4-cms-admin/1-customizing/listview-adding-custom-hyperlink-field.md)
 
